@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tortuga Aventurera</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #8B4513, #A0522D, #CD853F);
+            overflow: hidden;
+        }
+        
+        .game-container {
+            position: relative;
+            width: 800px;
+            height: 500px;
+            border: 5px solid #5D4037;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to bottom, #D2B48C, #BC8F8F);
+        }
+        
+        #game-canvas {
+            background: transparent;
+        }
+        
+        .ui-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+        
+        .score {
+            font-size: 24px;
+            color: #5D4037;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px white;
+            margin-bottom: 10px;
+        }
+        
+        .level {
+            font-size: 20px;
+            color: #5D4037;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px white;
+        }
+        
+        .start-screen, .game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(139, 69, 19, 0.9);
+            z-index: 20;
+        }
+        
+        .game-over-screen {
+            display: none;
+        }
+        
+        h1 {
+            color: #FFF8DC;
+            font-size: 48px;
+            text-shadow: 3px 3px 5px #5D4037;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #FFF8DC;
+            font-size: 36px;
+            text-shadow: 2px 2px 4px #5D4037;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            background: #A0522D;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            background: #8B4513;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            background: rgba(255, 248, 220, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        .instructions p {
+            margin: 8px 0;
+            color: #5D4037;
+            font-weight: 500;
+        }
+        
+        .final-score {
+            font-size: 28px;
+            color: #FFF8DC;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px #5D4037;
+        }
+        
+        .turtle-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="game-canvas" width="800" height="500"></canvas>
+        
+        <div class="ui-container">
+            <div class="score">Puntuación: <span id="score">0</span></div>
+            <div class="level">Nivel: <span id="level">1</span></div>
+        </div>
+        
+        <div class="start-screen" id="start-screen">
+            <div class="turtle-icon">🐢</div>
+            <h1>Tortuga Aventurera</h1>
+            <button class="btn" id="start-btn">Comenzar Juego</button>
+            <div class="instructions">
+                <p>Usa las flechas ← → para mover a la tortuga</p>
+                <p>Esquiva los troncos y las rocas</p>
+                <p>¡Cada 100 puntos subes de nivel y aumenta la dificultad!</p>
+                <a href="index.html">¡Regresa a tus cuentos!</a>
+            </div>
+        </div>
+        
+        <div class="game-over-screen" id="game-over-screen">
+            <h2>¡Game Over!</h2>
+            <div class="final-score">Puntuación final: <span id="final-score">0</span></div>
+            <button class="btn" id="restart-btn">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables del juego
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        const finalScoreElement = document.getElementById('final-score');
+        const levelElement = document.getElementById('level');
+        const startScreen = document.getElementById('start-screen');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const startBtn = document.getElementById('start-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        let gameRunning = false;
+        let score = 0;
+        let level = 1;
+        let animationId;
+        let gameSpeed = 2;
+        
+        // Definir la tortuga con más detalles
+        const turtle = {
+            x: canvas.width / 2 - 30,
+            y: canvas.height - 80,
+            width: 60,
+            height: 70,
+            speed: 7,
+            draw: function() {
+                // Caparazón - tonos café
+                ctx.fillStyle = '#8B4513';
+                ctx.beginPath();
+                ctx.ellipse(this.x + this.width/2, this.y + this.height/2, this.width/2, this.height/2.2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Patrón en el caparazón
+                ctx.fillStyle = '#A0522D';
+                ctx.beginPath();
+                ctx.ellipse(this.x + this.width/2, this.y + this.height/2, this.width/2.5, this.height/3, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // División del caparazón
+                ctx.strokeStyle = '#5D4037';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(this.x + 15, this.y + this.height/2);
+                ctx.lineTo(this.x + this.width - 15, this.y + this.height/2);
+                ctx.stroke();
+                
+                // Cabeza
+                ctx.fillStyle = '#A0522D';
+                ctx.beginPath();
+                ctx.ellipse(this.x + this.width/2, this.y - 5, 15, 12, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Ojos
+                ctx.fillStyle = 'black';
+                ctx.beginPath();
+                ctx.arc(this.x + this.width/2 - 10, this.y - 8, 4, 0, Math.PI * 2);
+                ctx.arc(this.x + this.width/2 + 10, this.y - 8, 4, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Patas
+                ctx.fillStyle = '#A0522D';
+                // Delanteras
+                ctx.fillRect(this.x + 5, this.y + 15, 12, 10);
+                ctx.fillRect(this.x + this.width - 17, this.y + 15, 12, 10);
+                // Traseras
+                ctx.fillRect(this.x + 5, this.y + this.height - 20, 12, 10);
+                ctx.fillRect(this.x + this.width - 17, this.y + this.height - 20, 12, 10);
+                
+                // Cola
+                ctx.fillStyle = '#8B4513';
+                ctx.beginPath();
+                ctx.moveTo(this.x + this.width/2, this.y + this.height - 10);
+                ctx.lineTo(this.x + this.width/2 - 8, this.y + this.height + 5);
+                ctx.lineTo(this.x + this.width/2 + 8, this.y + this.height + 5);
+                ctx.closePath();
+                ctx.fill();
+            },
+            update: function() {
+                this.draw();
+            }
+        };
+        
+        // Array de obstáculos
+        let obstacles = [];
+        
+        // Clase para los obstáculos (troncos y rocas)
+        class Obstacle {
+            constructor(type) {
+                this.type = type || (Math.random() > 0.5 ? 'log' : 'rock');
+                this.width = this.type === 'log' ? 80 + Math.random() * 50 : 40 + Math.random() * 30;
+                this.height = this.type === 'log' ? 25 : 30 + Math.random() * 20;
+                this.x = Math.random() * (canvas.width - this.width);
+                this.y = -this.height;
+                this.speed = gameSpeed + Math.random() * 2;
+                this.color = this.type === 'log' ? '#8B4513' : '#696969';
+            }
+            
+            draw() {
+                if (this.type === 'log') {
+                    // Dibujar tronco
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(this.x, this.y, this.width, this.height);
+                    
+                    // Textura del tronco
+                    ctx.fillStyle = '#A0522D';
+                    for (let i = 0; i < this.width; i += 10) {
+                        ctx.fillRect(this.x + i, this.y, 3, this.height);
+                    }
+                    
+                    // Anillos del tronco
+                    ctx.strokeStyle = '#5D4037';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.arc(this.x + this.width/2, this.y + this.height/2, this.height/3, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else {
+                    // Dibujar roca
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.ellipse(this.x + this.width/2, this.y + this.height/2, this.width/2, this.height/2, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Textura de roca
+                    ctx.fillStyle = '#808080';
+                    ctx.beginPath();
+                    ctx.ellipse(this.x + this.width/3, this.y + this.height/3, this.width/8, this.height/8, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.ellipse(this.x + 2*this.width/3, this.y + 2*this.height/3, this.width/6, this.height/6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            update() {
+                this.y += this.speed;
+                this.draw();
+                
+                // Detectar colisión
+                if (
+                    turtle.x < this.x + this.width &&
+                    turtle.x + turtle.width > this.x &&
+                    turtle.y < this.y + this.height &&
+                    turtle.y + turtle.height > this.y
+                ) {
+                    gameOver();
+                }
+                
+                // Si el obstáculo sale de la pantalla, aumentar puntuación
+                if (this.y > canvas.height) {
+                    score += 10;
+                    scoreElement.textContent = score;
+                    
+                    // Aumentar nivel cada 100 puntos
+                    if (score % 100 === 0) {
+                        level++;
+                        levelElement.textContent = level;
+                        gameSpeed += 0.5;
+                    }
+                    
+                    // Eliminar obstáculo
+                    obstacles.splice(obstacles.indexOf(this), 1);
+                }
+            }
+        }
+        
+        // Controlar la tortuga con el teclado
+        let keys = {
+            ArrowLeft: false,
+            ArrowRight: false
+        };
+        
+        window.addEventListener('keydown', function(e) {
+            if (e.key in keys) {
+                keys[e.key] = true;
+                e.preventDefault();
+            }
+        });
+        
+        window.addEventListener('keyup', function(e) {
+            if (e.key in keys) {
+                keys[e.key] = false;
+                e.preventDefault();
+            }
+        });
+        
+        // Dibujar fondo con patrones
+        function drawBackground() {
+            // Césped
+            ctx.fillStyle = '#6B8E23';
+            ctx.fillRect(0, canvas.height - 30, canvas.width, 30);
+            
+            // Textura de césped
+            ctx.fillStyle = '#556B2F';
+            for (let i = 0; i < canvas.width; i += 8) {
+                ctx.fillRect(i, canvas.height - 30, 3, 10);
+            }
+            
+            // Rayos de sol (efecto visual)
+            ctx.strokeStyle = 'rgba(255, 215, 0, 0.1)';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 12; i++) {
+                ctx.beginPath();
+                ctx.moveTo(canvas.width/2, canvas.height/2);
+                ctx.lineTo(
+                    canvas.width/2 + Math.cos(i * Math.PI/6) * 300,
+                    canvas.height/2 + Math.sin(i * Math.PI/6) * 300
+                );
+                ctx.stroke();
+            }
+        }
+        
+        // Función para iniciar el juego
+        function startGame() {
+            gameRunning = true;
+            score = 0;
+            level = 1;
+            gameSpeed = 2;
+            obstacles = [];
+            scoreElement.textContent = score;
+            levelElement.textContent = level;
+            startScreen.style.display = 'none';
+            gameOverScreen.style.display = 'none';
+            
+            // Iniciar el bucle del juego
+            gameLoop();
+            
+            // Generar obstáculos cada cierto tiempo
+            setInterval(() => {
+                if (gameRunning) {
+                    obstacles.push(new Obstacle());
+                }
+            }, 1500);
+        }
+        
+        // Función principal del juego
+        function gameLoop() {
+            if (!gameRunning) return;
+            
+            // Limpiar el canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar fondo
+            drawBackground();
+            
+            // Mover la tortuga
+            if (keys.ArrowLeft && turtle.x > 0) {
+                turtle.x -= turtle.speed;
+            }
+            if (keys.ArrowRight && turtle.x + turtle.width < canvas.width) {
+                turtle.x += turtle.speed;
+            }
+            
+            // Actualizar y dibujar la tortuga
+            turtle.update();
+            
+            // Actualizar y dibujar obstáculos
+            for (let i = 0; i < obstacles.length; i++) {
+                obstacles[i].update();
+            }
+            
+            // Solicitar siguiente frame
+            animationId = requestAnimationFrame(gameLoop);
+        }
+        
+        // Función de fin de juego
+        function gameOver() {
+            gameRunning = false;
+            cancelAnimationFrame(animationId);
+            
+            // Mostrar pantalla de game over
+            finalScoreElement.textContent = score;
+            gameOverScreen.style.display = 'flex';
+        }
+        
+        // Event listeners para los botones
+        startBtn.addEventListener('click', startGame);
+        restartBtn.addEventListener('click', startGame);
+        
+        // Dibujar la tortuga inicialmente
+        turtle.draw();
+    </script>
+</body>
+</html>

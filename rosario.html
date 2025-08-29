@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosario Interactivo para Niños</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #f5e9d7;
+            color: #5d4037;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #efdab9;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(93, 64, 55, 0.3);
+        }
+        
+        h1 {
+            color: #6d4c41;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .rosario-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .misterio-imagen {
+            width: 200px;
+            height: 150px;
+            background-color: #d7ccc8;
+            border: 5px solid #a1887f;
+            border-radius: 15px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .misterio-imagen img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .cuentas-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .cuenta {
+            width: 30px;
+            height: 30px;
+            background-color: #8d6e63;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cuenta.rezada {
+            background-color: #4e342e;
+            transform: scale(0.9);
+        }
+        
+        .cuenta:hover {
+            transform: scale(1.1);
+        }
+        
+        .oracion-texto {
+            background-color: #d7ccc8;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 3px solid #a1887f;
+        }
+        
+        .boton-rezar {
+            background-color: #6d4c41;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .boton-rezar:hover {
+            background-color: #4e342e;
+            transform: translateY(-3px);
+        }
+        
+        .boton-rezar:active {
+            transform: translateY(1px);
+        }
+        
+        .puntos-container {
+            background-color: #a1887f;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px auto;
+            width: fit-content;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .misterios-selector {
+            margin: 15px 0;
+        }
+        
+        .misterios-selector select {
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #d7ccc8;
+            border: 2px solid #8d6e63;
+            font-size: 16px;
+            color: #4e342e;
+        }
+        
+        .completado {
+            animation: celebrar 1s ease;
+            color: #4caf50;
+        }
+        
+        @keyframes celebrar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .audio-control {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Rosario Interactivo 🌟</h1>
+        <a href="index.html">¡Regresa a tus cuentos!</a>
+        
+        <div class="puntos-container">
+            Puntos de oración: <span id="puntos">0</span>
+        </div>
+        
+        <div class="misterios-selector">
+            <select id="selector-misterio">
+                <option value="gozosos">Misterios Gozosos</option>
+                <option value="dolorosos">Misterios Dolorosos</option>
+                <option value="gloriosos">Misterios Gloriosos</option>
+                <option value="luminosos">Misterios Luminosos</option>
+            </select>
+        </div>
+        
+        <div class="rosario-container">
+            <h2 id="titulo-misterio">Primer Misterio Gozoso</h2>
+            
+            <div class="misterio-imagen">
+                <img id="imagen-misterio" src="rosario.jpeg" alt="Misterio">
+            </div>
+            
+            <div class="oracion-texto" id="oracion-actual">
+                Presiona "Rezar" para comenzar
+            </div>
+            
+            <div class="cuentas-container" id="cuentas">
+                <!-- Las cuentas se generarán con JavaScript -->
+            </div>
+            
+            <button class="boton-rezar" id="rezar">Rezar</button>
+            
+            <div class="audio-control">
+                <audio id="audio-rezo" src="video/🎹 Música Católica Instrumental (Piano Solo) - Tobías Buteler.mp4" preload="auto"></audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const btnRezar = document.getElementById('rezar');
+            const oracionActual = document.getElementById('oracion-actual');
+            const cuentasContainer = document.getElementById('cuentas');
+            const puntosElement = document.getElementById('puntos');
+            const selectorMisterio = document.getElementById('selector-misterio');
+            const tituloMisterio = document.getElementById('titulo-misterio');
+            const imagenMisterio = document.getElementById('imagen-misterio');
+            const audioRezo = document.getElementById('audio-rezo');
+            
+            // Variables del juego
+            let puntos = 0;
+            let cuentaActual = 0;
+            let misterioActual = 0;
+            let oraciones = [];
+            let misterios = [];
+            let imagenesMisterios = {};
+            
+            // Inicializar el juego
+            inicializarJuego();
+            
+            // Configurar eventos
+            btnRezar.addEventListener('click', rezarSiguiente);
+            selectorMisterio.addEventListener('change', cambiarMisterio);
+            
+            function inicializarJuego() {
+                // Definir las oraciones
+                oraciones = [
+                    "Señal de la Cruz: En el nombre del Padre, del Hijo y del Espíritu Santo. Amén.",
+                    "Credo: Creo en Dios, Padre todopoderoso...",
+                    "Padre Nuestro: Padre nuestro que estás en el cielo...",
+                    "Avemaría: Dios te salve María, llena eres de gracia...",
+                    "Gloria: Gloria al Padre, al Hijo y al Espíritu Santo..."
+                ];
+                
+                // Definir los misterios
+                misterios = {
+                    gozosos: [
+                        "La Anunciación del Ángel a María",
+                        "La Visitación de María a su prima Isabel",
+                        "El Nacimiento de Jesús en Belén",
+                        "La Presentación del Niño Jesús en el Templo",
+                        "El Niño Jesús perdido y hallado en el Templo"
+                    ],
+                    dolorosos: [
+                        "La Oración de Jesús en el Huerto",
+                        "La Flagelación de Jesús",
+                        "La Coronación de Espinas",
+                        "Jesús con la Cruz a cuestas",
+                        "La Crucifixión y Muerte de Jesús"
+                    ],
+                    gloriosos: [
+                        "La Resurrección del Señor",
+                        "La Ascensión del Señor al Cielo",
+                        "La Venida del Espíritu Santo",
+                        "La Asunción de María al Cielo",
+                        "La Coronación de María como Reina del Cielo"
+                    ],
+                    luminosos: [
+                        "El Bautismo de Jesús en el Jordán",
+                        "Las Bodas de Caná",
+                        "El Anuncio del Reino de Dios",
+                        "La Transfiguración del Señor",
+                        "La Institución de la Eucaristía"
+                    ]
+                };
+                
+                // Imágenes de ejemplo (en un caso real, serían imágenes reales)
+                imagenesMisterios = {
+                    gozosos: [
+                        "rosario.jpeg"
+                    ],
+                    dolorosos: [
+                        "rosario.jpeg"
+                    ],
+                     gloriosos: [
+                        "rosario.jepg"
+                    ],
+                     luminosos: [
+                        "rosario.jepg"
+                    ],
+                };
+                
+                // Inicializar el primer misterio
+                cambiarMisterio();
+            }
+            
+            function cambiarMisterio() {
+                const tipoMisterio = selectorMisterio.value;
+                misterioActual = 0;
+                cuentaActual = 0;
+                actualizarMisterio();
+                generarCuentas();
+            }
+            
+            function actualizarMisterio() {
+                const tipoMisterio = selectorMisterio.value;
+                tituloMisterio.textContent = `${obtenerNumeroRomano(misterioActual + 1)} Misterio ${obtenerTipoTexto(tipoMisterio)}: ${misterios[tipoMisterio][misterioActual]}`;
+                
+                // Actualizar imagen si existe
+                if (imagenesMisterios[tipoMisterio] && imagenesMisterios[tipoMisterio][misterioActual]) {
+                    imagenMisterio.src = imagenesMisterios[tipoMisterio][misterioActual];
+                }
+            }
+            
+            function obtenerNumeroRomano(numero) {
+                const romanos = ["I", "II", "III", "IV", "V"];
+                return romanos[numero] || numero;
+            }
+            
+            function obtenerTipoTexto(tipo) {
+                const textos = {
+                    "gozosos": "Gozoso",
+                    "dolorosos": "Doloroso",
+                    "gloriosos": "Glorioso",
+                    "luminosos": "Luminoso"
+                };
+                return textos[tipo] || "";
+            }
+            
+            function generarCuentas() {
+                cuentasContainer.innerHTML = '';
+                
+                // Generar 10 cuentas (una década)
+                for (let i = 0; i < 10; i++) {
+                    const cuenta = document.createElement('div');
+                    cuenta.className = 'cuenta';
+                    cuenta.textContent = i + 1;
+                    cuenta.dataset.indice = i;
+                    
+                    // Marcar como rezadas las cuentas anteriores
+                    if (i < cuentaActual) {
+                        cuenta.classList.add('rezada');
+                    }
+                    
+                    cuentasContainer.appendChild(cuenta);
+                }
+            }
+            
+            function rezarSiguiente() {
+                // Reproducir sonido (en un caso real, sería un audio de rezo)
+                try {
+                    audioRezo.currentTime = 0;
+                    audioRezo.play();
+                } catch (e) {
+                    console.log("Audio no disponible");
+                }
+                
+                // Mostrar la oración actual
+                oracionActual.textContent = oraciones[Math.min(cuentaActual, oraciones.length - 1)];
+                
+                // Marcar la cuenta como rezada
+                const cuentas = document.querySelectorAll('.cuenta');
+                if (cuentaActual < cuentas.length) {
+                    cuentas[cuentaActual].classList.add('rezada');
+                }
+                
+                // Avanzar a la siguiente cuenta
+                cuentaActual++;
+                
+                // Si se completó una década
+                if (cuentaActual >= 10) {
+                    // Otorgar puntos
+                    puntos += 10;
+                    puntosElement.textContent = puntos;
+                    puntosElement.classList.add('completado');
+                    
+                    setTimeout(() => {
+                        puntosElement.classList.remove('completado');
+                    }, 1000);
+                    
+                    // Avanzar al siguiente misterio
+                    const tipoMisterio = selectorMisterio.value;
+                    misterioActual = (misterioActual + 1) % 5;
+                    cuentaActual = 0;
+                    
+                    // Actualizar la interfaz
+                    actualizarMisterio();
+                    generarCuentas();
+                    
+                    oracionActual.textContent = "¡Misterio completado! +10 puntos";
+                }
+            }
+        });
+    </script>
+</body>
+</html>

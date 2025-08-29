@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coloreando la Fe - Juego para Niños</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9c5d1 0%, #c5f9e1 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 1000px;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px dotted #8B4513;
+        }
+        
+        h1 {
+            color: #8B4513;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #A0522D;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+        
+        .game-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .drawing-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .drawing-option {
+            border: 3px solid #D2B48C;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .drawing-option:hover {
+            transform: scale(1.05);
+            border-color: #8B4513;
+        }
+        
+        .drawing-option img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .drawing-option p {
+            text-align: center;
+            padding: 8px;
+            background-color: #F5DEB3;
+            margin: 0;
+        }
+        
+        .coloring-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .canvas-container {
+            border: 3px solid #A0522D;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: white;
+            position: relative;
+        }
+        
+        #coloring-canvas {
+            display: block;
+            background-color: white;
+        }
+        
+        #original-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            pointer-events: none;
+            display: none;
+        }
+        
+        .tools-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            padding: 15px;
+            background-color: #F5DEB3;
+            border-radius: 10px;
+        }
+        
+        .colors-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            transition: all 0.2s ease;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.selected {
+            border: 3px solid #333;
+            transform: scale(1.15);
+        }
+        
+        .brush-sizes {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .brush-size {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .brush-size.small {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .brush-size.medium {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .brush-size.large {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #A0522D;
+            transform: translateY(-3px);
+        }
+        
+        .current-tool {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: #D2B48C;
+            border-radius: 50px;
+        }
+        
+        .current-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+        
+        .instructions {
+            background-color: #F5DEB3;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .drawing-selection {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Coloreando la Fe</h1>
+            <p class="subtitle">¡Diversión católica para niños!</p>
+            <a href="index.html">¡Regresa a tus cuentos!</a>
+        </header>
+        
+        <div class="game-content">
+            <div class="drawing-selection">
+                <div class="drawing-option" data-drawing="jesus">
+                    <img src="1.jpg" alt="Jesús con niños">
+                    <p>Jesús y los niños</p>
+                </div>
+                <div class="drawing-option" data-drawing="noah">
+                    <img src="7.png" alt="Arca de Noé">
+                    <p>Arca de Noé</p>
+                </div>
+                <div class="drawing-option" data-drawing="cross">
+                    <img src="5.jpg" alt="Cruz decorativa">
+                    <p>Cruz</p>
+                </div>
+                <div class="drawing-option" data-drawing="angel">
+                    <img src="3.jpg" alt="Ángel">
+                    <p>Ángel</p>
+                </div>
+                <div class="drawing-option" data-drawing="dove">
+                    <img src="6.png" alt="Paloma Espíritu Santo">
+                    <p>Espíritu Santo</p>
+                </div>
+                <div class="drawing-option" data-drawing="mary">
+                    <img src="8.jpg" alt="Virgen María">
+                    <p>Virgen María</p>
+                </div>
+            </div>
+            
+            <div class="coloring-area">
+                <div class="canvas-container">
+                    <canvas id="coloring-canvas" width="600" height="500"></canvas>
+                    <img id="original-image" src="" alt="Imagen original">
+                </div>
+                
+                <div class="tools-container">
+                    <div class="current-tool">
+                        <span>Color actual:</span>
+                        <div class="current-color" id="current-color" style="background-color: #FF0000;"></div>
+                    </div>
+                    
+                    <div class="colors-palette">
+                        <div class="color-option selected" style="background-color: #FF0000;" data-color="#FF0000"></div>
+                        <div class="color-option" style="background-color: #0000FF;" data-color="#0000FF"></div>
+                        <div class="color-option" style="background-color: #00FF00;" data-color="#00FF00"></div>
+                        <div class="color-option" style="background-color: #FFFF00;" data-color="#FFFF00"></div>
+                        <div class="color-option" style="background-color: #FFA500;" data-color="#FFA500"></div>
+                        <div class="color-option" style="background-color: #800080;" data-color="#800080"></div>
+                        <div class="color-option" style="background-color: #FFC0CB;" data-color="#FFC0CB"></div>
+                        <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                        <div class="color-option" style="background-color: #FFFFFF; border: 1px solid #000;" data-color="#FFFFFF"></div>
+                        <div class="color-option" style="background-color: #A0522D;" data-color="#A0522D"></div>
+                    </div>
+                    
+                    <div class="brush-sizes">
+                        <span>Tamaño:</span>
+                        <div class="brush-size small selected" data-size="5"></div>
+                        <div class="brush-size medium" data-size="10"></div>
+                        <div class="brush-size large" data-size="20"></div>
+                    </div>
+                    
+                    <div class="actions">
+                        <button id="clear-btn">Borrar Todo</button>
+                        <button id="save-btn">Guardar Dibujo</button>
+                        <button id="toggle-guide-btn">Mostrar Guía</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>¿Cómo jugar?</h3>
+                <ul>
+                    <li>Selecciona un dibujo para colorear</li>
+                    <li>Elige un color de la paleta</li>
+                    <li>Selecciona el tamaño del pincel</li>
+                    <li>Haz clic y arrastra para colorear</li>
+                    <li>¡Usa tu creatividad para hacer hermosos dibujos!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('coloring-canvas');
+            const ctx = canvas.getContext('2d');
+            const currentColorElement = document.getElementById('current-color');
+            const clearButton = document.getElementById('clear-btn');
+            const saveButton = document.getElementById('save-btn');
+            const toggleGuideButton = document.getElementById('toggle-guide-btn');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const brushSizes = document.querySelectorAll('.brush-size');
+            const drawingOptions = document.querySelectorAll('.drawing-option');
+            const originalImage = document.getElementById('original-image');
+            
+            let isDrawing = false;
+            let currentColor = '#FF0000';
+            let brushSize = 5;
+            let showGuide = false;
+            let currentDrawing = null;
+            
+            // Imágenes para colorear
+            const drawingImages = {
+                'jesus': '1.jpg',
+                'noah': '7.png',
+                'cross': '5.jpg',
+                'angel': '3.jpg',
+                'dove': '6.png',
+                'mary': '8.jpg'
+            };
+            
+            // Inicializar el canvas
+            function initCanvas() {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                
+                // Cargar el primer dibujo
+                loadDrawing('jesus');
+            }
+            
+            // Cargar un dibujo para colorear
+            function loadDrawing(drawingType) {
+                // Limpiar el canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Establecer la imagen original como guía
+                originalImage.src = drawingImages[drawingType];
+                originalImage.style.display = showGuide ? 'block' : 'none';
+                
+                // Dibujar contorno del dibujo
+                const img = new Image();
+                img.onload = function() {
+                    // Dibujar la imagen en el canvas como referencia
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                };
+                img.src = drawingImages[drawingType];
+                
+                currentDrawing = drawingType;
+            }
+            
+            // Eventos para dibujar en el canvas
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // Eventos táctiles para dispositivos móviles
+            canvas.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousedown', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousemove', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                const mouseEvent = new MouseEvent('mouseup');
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            function startDrawing(e) {
+                isDrawing = true;
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+            
+            function draw(e) {
+                if (!isDrawing) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = brushSize;
+                ctx.stroke();
+            }
+            
+            function stopDrawing() {
+                isDrawing = false;
+                ctx.beginPath();
+            }
+            
+            // Seleccionar color
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    currentColor = this.getAttribute('data-color');
+                    currentColorElement.style.backgroundColor = currentColor;
+                    
+                    // Actualizar selección visual
+                    colorOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Seleccionar tamaño de pincel
+            brushSizes.forEach(size => {
+                size.addEventListener('click', function() {
+                    brushSize = parseInt(this.getAttribute('data-size'));
+                    
+                    // Actualizar selección visual
+                    brushSizes.forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Seleccionar dibujo
+            drawingOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const drawingType = this.getAttribute('data-drawing');
+                    loadDrawing(drawingType);
+                });
+            });
+            
+            // Botón para borrar
+            clearButton.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres borrar todo el dibujo?')) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    if (currentDrawing) {
+                        loadDrawing(currentDrawing);
+                    }
+                }
+            });
+            
+            // Botón para guardar
+            saveButton.addEventListener('click', function() {
+                // Ocultar la guía antes de guardar
+                originalImage.style.display = 'none';
+                
+                const image = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.href = image;
+                link.download = 'mi_dibujo_catolico.png';
+                link.click();
+                
+                // Restaurar visibilidad de la guía si estaba activa
+                originalImage.style.display = showGuide ? 'block' : 'none';
+            });
+            
+            // Botón para mostrar/ocultar guía
+            toggleGuideButton.addEventListener('click', function() {
+                showGuide = !showGuide;
+                originalImage.style.display = showGuide ? 'block' : 'none';
+                this.textContent = showGuide ? 'Ocultar Guía' : 'Mostrar Guía';
+            });
+            
+            // Inicializar el canvas
+            initCanvas();
+        });
+    </script>
+</body>
+</html>

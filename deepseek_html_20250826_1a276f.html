@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Bíblico Interactivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #1a237e, #0d47a1);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #ffd54f;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #e3f2fd;
+        }
+        
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #bbdefb;
+            text-align: center;
+        }
+        
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .opcion {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .opcion:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .opcion.selected {
+            background: rgba(255, 213, 79, 0.3);
+            border-color: #ffd54f;
+        }
+        
+        .opcion.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+        }
+        
+        .opcion.incorrect {
+            background: rgba(244, 67, 54, 0.3);
+            border-color: #f44336;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        button {
+            background: linear-gradient(to right, #ffd54f, #ffb300);
+            color: #5d4037;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:disabled {
+            background: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .feedback {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            min-height: 30px;
+        }
+        
+        .correct-feedback {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .incorrect-feedback {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .score {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            color: #ffd54f;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ffd54f, #ffb300);
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            display: none;
+        }
+        
+        .celebration-content {
+            background: linear-gradient(to bottom, #1a237e, #0d47a1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 0 30px rgba(255, 213, 79, 0.5);
+            border: 3px solid #ffd54f;
+            animation: pulse 2s infinite;
+        }
+        
+        .celebration h2 {
+            font-size: 2.5rem;
+            color: #ffd54f;
+            margin-bottom: 20px;
+        }
+        
+        .celebration p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #e3f2fd;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .opcion {
+                padding: 12px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cuestionario Bíblico</h1>
+        <p class="subtitle">Pon a prueba tus conocimientos sobre las historias de la Biblia</p>
+    </header>
+    
+    <div class="quiz-container">
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="question-number" id="question-number">Pregunta 1 de 12</div>
+        <div class="question" id="question"></div>
+        <a href="index.html">¡Regresa a tus cuentos!</a>
+        
+        <div class="options" id="options">
+            <!-- Las opciones se generarán con JavaScript -->
+        </div>
+        
+        <div class="feedback" id="feedback"></div>
+        
+        <div class="controls">
+            <button id="prev-btn" disabled><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button id="next-btn">Siguiente <i class="fas fa-arrow-right"></i></button>
+            <button id="submit-btn" style="display: none;">Finalizar <i class="fas fa-check"></i></button>
+        </div>
+        
+        <div class="score" id="score"></div>
+    </div>
+    
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h2>¡Felicidades!</h2>
+            <p>Has completado el cuestionario bíblico</p>
+            <p>Puntuación: <span id="final-score">0</span>/12</p>
+            <button onclick="restartQuiz()"><i class="fas fa-redo"></i> Intentar de nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        // Datos para el juego de preguntas
+        const preguntas = [
+            {
+                pregunta: "¿Qué creó Dios en el primer día?",
+                opciones: ["Los animales", "La luz", "Las plantas", "El sol y la luna"],
+                respuestaCorrecta: 1
+            },
+            {
+                pregunta: "¿Qué árbol del Edén estaba prohibido para Adán y Eva?",
+                opciones: ["El árbol de la vida", "El árbol del conocimiento del bien y del mal", "El árbol de la sabiduría", "El árbol de la eternidad"],
+                respuestaCorrecta: 1
+            },
+            {
+                pregunta: "¿Qué ofrenda presentó Abel a Dios?",
+                opciones: ["Lo mejor de sus ovejas", "Pan recién horneado", "Frutas de la cosecha", "Incienso y especias"],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿A qué tierra viajó Abram siguiendo el llamado de Dios?",
+                opciones: ["Canaán", "Egipto", "Babilonia", "Asiria"],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué le pidió Dios a Abraham que sacrificara?",
+                opciones: ["Su riqueza", "Su hijo Isaac", "Su esposa Sara", "Su rebaño más valioso"],
+                respuestaCorrecta: 1
+            },
+            {
+                pregunta: "¿Qué anunció el ángel a María?",
+                opciones: ["Que sería reina", "Que tendría un hijo que sería el Salvador", "Que viajaría a Belén", "Que sería muy rica"],
+                respuestaCorrecta: 1
+            },
+            {
+                pregunta: "¿Dónde nació Jesús?",
+                opciones: ["En un palacio", "En una posada", "En un establo", "En una sinagoga"],
+                respuestaCorrecta: 2
+            },
+            {
+                pregunta: "¿Con qué comparó Jesús el Reino de Dios?",
+                opciones: ["Con un castillo majestuoso", "Con una semilla pequeña", "Con un ejército poderoso", "Con un tesoro escondido"],
+                respuestaCorrecta: 1
+            },
+            {
+                pregunta: "¿Qué milagro realizó Jesús en las bodas de Caná?",
+                opciones: ["Convirtió el agua en vino", "Sanó a un enfermo", "Multiplicó los panes", "Caminó sobre el agua"],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué instituyó Jesús en la Última Cena?",
+                opciones: ["El bautismo", "La Eucaristía", "El matrimonio", "La confirmación"],
+                respuestaCorrecta: 1
+            },
+            {
+                pregunta: "¿Qué sucedió al tercer día después de la muerte de Jesús?",
+                opciones: ["Los discípulos huyeron", "Resucitó", "Hubo un terremoto", "Apareció un ángel"],
+                respuestaCorrecta: 1
+            },
+            {
+                pregunta: "¿Qué enseñanza principal nos deja la historia de Franco y Lola?",
+                opciones: ["Que debemos ser los mejores en la escuela", "Que todos somos diferentes y debemos apoyarnos", "Que los ornitorrincos son animales extraños", "Que no debemos hacer amigos"],
+                respuestaCorrecta: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(preguntas.length).fill(-1);
+        
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const questionNumberElement = document.getElementById('question-number');
+        const feedbackElement = document.getElementById('feedback');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const scoreElement = document.getElementById('score');
+        const progressElement = document.getElementById('progress');
+        const celebration = document.getElementById('celebration');
+        const finalScoreElement = document.getElementById('final-score');
+        
+        // Inicializar el cuestionario
+        function initQuiz() {
+            loadQuestion();
+            updateProgress();
+        }
+        
+        // Cargar la pregunta actual
+        function loadQuestion() {
+            const question = preguntas[currentQuestion];
+            questionNumberElement.textContent = `Pregunta ${currentQuestion + 1} de ${preguntas.length}`;
+            questionElement.textContent = question.pregunta;
+            
+            // Limpiar opciones anteriores
+            optionsElement.innerHTML = '';
+            
+            // Crear nuevas opciones
+            question.opciones.forEach((opcion, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'opcion';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = opcion;
+                optionElement.onclick = function() {
+                    seleccionarOpcion(index);
+                };
+                optionsElement.appendChild(optionElement);
+            });
+            
+            // Actualizar estado de los botones
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === preguntas.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+            
+            // Limpiar retroalimentación
+            feedbackElement.textContent = '';
+            feedbackElement.className = 'feedback';
+            
+            // Actualizar puntuación
+            updateScore();
+        }
+        
+        // Seleccionar una opción
+        function seleccionarOpcion(index) {
+            userAnswers[currentQuestion] = index;
+            
+            // Marcar la opción seleccionada
+            const options = optionsElement.querySelectorAll('.opcion');
+            options.forEach((option, i) => {
+                option.classList.remove('selected');
+                if (i === index) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // Comprobar si la respuesta es correcta
+            const isCorrect = index === preguntas[currentQuestion].respuestaCorrecta;
+            
+            if (isCorrect && userAnswers[currentQuestion] !== preguntas[currentQuestion].respuestaCorrecta) {
+                score++;
+            } else if (!isCorrect && userAnswers[currentQuestion] === preguntas[currentQuestion].respuestaCorrecta) {
+                score--;
+            }
+            
+            // Mostrar retroalimentación
+            if (isCorrect) {
+                feedbackElement.textContent = '¡Correcto!';
+                feedbackElement.className = 'feedback correct-feedback';
+            } else {
+                feedbackElement.textContent = `Incorrecto. La respuesta correcta es: ${preguntas[currentQuestion].opciones[preguntas[currentQuestion].respuestaCorrecta]}`;
+                feedbackElement.className = 'feedback incorrect-feedback';
+            }
+            
+            updateScore();
+        }
+        
+        // Actualizar la barra de progreso
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / preguntas.length) * 100;
+            progressElement.style.width = `${progress}%`;
+        }
+        
+        // Actualizar la puntuación
+        function updateScore() {
+            scoreElement.textContent = `Puntuación: ${score}/${preguntas.length}`;
+        }
+        
+        // Navegar a la pregunta anterior
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+                updateProgress();
+            }
+        }
+        
+        // Navegar a la siguiente pregunta
+        function nextQuestion() {
+            if (currentQuestion < preguntas.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+                updateProgress();
+            }
+        }
+        
+        // Finalizar el cuestionario
+        function submitQuiz() {
+            // Calcular puntuación final
+            let finalScore = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === preguntas[index].respuestaCorrecta) {
+                    finalScore++;
+                }
+            });
+            
+            finalScoreElement.textContent = finalScore;
+            celebration.style.display = 'flex';
+        }
+        
+        // Reiniciar el cuestionario
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(preguntas.length).fill(-1);
+            celebration.style.display = 'none';
+            initQuiz();
+        }
+        
+        // Event listeners para los botones
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        submitBtn.addEventListener('click', submitQuiz);
+        
+        // Iniciar el cuestionario
+        initQuiz();
+    </script>
+</body>
+</html>

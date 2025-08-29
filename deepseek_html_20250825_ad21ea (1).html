@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Viajero del Tiempo Católico</title>
+    <style>
+        :root {
+            --color-primary: #8e44ad;
+            --color-secondary: #3498db;
+            --color-accent: #e74c3c;
+            --color-light: #ecf0f1;
+            --color-dark: #2c3e50;
+            --color-success: #2ecc71;
+            --color-warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .game-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .game-content {
+            padding: 30px;
+        }
+        
+        .era-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .era-title {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+        
+        .era-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .era-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid var(--color-secondary);
+        }
+        
+        .decision-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .decision-title {
+            font-size: 1.4rem;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .decision-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 600px) {
+            .decision-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .decision-btn {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .decision-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .decision-btn.correct {
+            background: linear-gradient(135deg, var(--color-success), #27ae60);
+        }
+        
+        .decision-btn.incorrect {
+            background: linear-gradient(135deg, var(--color-accent), #c0392b);
+        }
+        
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-dark);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+        }
+        
+        .score-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-success);
+        }
+        
+        .era-indicator {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .era-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+        }
+        
+        .era-dot.active {
+            background-color: var(--color-primary);
+            transform: scale(1.3);
+        }
+        
+        .feedback-message {
+            text-align: center;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback-positive {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+            border: 2px solid #27ae60;
+        }
+        
+        .feedback-negative {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+            border: 2px solid #c0392b;
+        }
+        
+        .game-end {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .final-score {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin: 20px 0;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .bible-verse {
+            font-style: italic;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: rgba(236, 240, 241, 0.5);
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>El Viajero del Tiempo Católico</h1>
+            <p class="subtitle">Viaja a través del tiempo y toma decisiones basadas en la fe</p>
+            <a href="index.html">¡Regresa a tus cuentos!</a>
+        </header>
+        
+        <div class="game-content">
+            <div class="era-container">
+                <h2 class="era-title" id="era-title">Época de los Primeros Cristianos</h2>
+                <p class="era-description" id="era-description">Estás en el siglo I, cuando los primeros cristianos se reunían en catacumbas para celebrar la Eucaristía. La persecución romana es intensa, y debes decidir cómo actuar según tu fe.</p>
+            </div>
+            
+            <div class="feedback-message" id="feedback-message"></div>
+            
+            <div class="decision-container">
+                <h3 class="decision-title">¿Qué harías en esta situación?</h3>
+                <div class="decision-options" id="decision-options">
+                    <button class="decision-btn" data-index="0">Reunirte secretamente con otros cristianos para celebrar la Eucaristía</button>
+                    <button class="decision-btn" data-index="1">Ocultar tu fe para protegerte y a tu familia</button>
+                </div>
+            </div>
+            
+            <div class="score-container">
+                <div>Puntuación:</div>
+                <div class="score-value" id="score">100</div>
+            </div>
+            
+            <div class="era-indicator">
+                <div class="era-dot active"></div>
+                <div class="era-dot"></div>
+                <div class="era-dot"></div>
+                <div class="era-dot"></div>
+                <div class="era-dot"></div>
+            </div>
+            
+            <div class="bible-verse" id="bible-verse">
+                "Yo estoy con ustedes todos los días, hasta el fin del mundo" - Mateo 28:20
+            </div>
+        </div>
+        
+        <div class="game-end" id="game-end">
+            <h2>¡Viaje Completo!</h2>
+            <p>Has terminado tu viaje a través del tiempo católico</p>
+            <div class="final-score">Puntuación final: <span id="final-score">100</span></div>
+            <p id="final-message">¡Excelente! Has demostrado un gran conocimiento de la fe católica.</p>
+            <button class="restart-btn" id="restart-btn">Viajar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        // Datos del juego
+        const gameData = [
+            {
+                era: "Época de los Primeros Cristianos",
+                image: "video/7.webp",
+                description: "Estás en el siglo I, cuando los primeros cristianos se reunían en catacumbas para celebrar la Eucaristía. La persecución romana es intensa, y debes decidir cómo actuar según tu fe.",
+                decisions: [
+                    { 
+                        text: "Reunirte secretamente con otros cristianos para celebrar la Eucaristía", 
+                        correct: true,
+                        message: "¡Correcto! Los primeros cristianos preferían arriesgar sus vidas antes que abandonar la celebración eucarística.",
+                        verse: "\"No abandonen la asamblea, como tienen por costumbre algunos, sino anímense mutuamente\" - Hebreos 10:25"
+                    },
+                    { 
+                        text: "Ocultar tu fe para protegerte y a tu familia", 
+                        correct: false,
+                        message: "Jesús nos dijo: 'Al que me niegue delante de los hombres, yo también lo negaré delante de mi Padre' (Mateo 10:33).",
+                        verse: "\"El que quiera salvar su vida, la perderá; pero el que pierda su vida por mí, la encontrará\" - Mateo 16:25"
+                    }
+                ]
+            },
+            {
+                era: "Edad Media",
+                description: "Te encuentras en la Europa medieval. Eres un monje copista en un monasterio, dedicado a preservar el conocimiento y las Escrituras. Debes decidir cómo usar tus talentos.",
+                decisions: [
+                    { 
+                        text: "Dedicar tu vida a copiar manuscritos bíblicos para preservar la Palabra de Dios", 
+                        correct: true,
+                        message: "¡Excelente decisión! Los monjes copistas fueron cruciales para preservar la Biblia y otros textos importantes durante la Edad Media.",
+                        verse: "\"El cielo y la tierra pasarán, pero mis palabras no pasarán\" - Mateo 24:35"
+                    },
+                    { 
+                        text: "Abandonar el monasterio para buscar fama y fortuna", 
+                        correct: false,
+                        message: "Jesús nos enseñó a buscar primero el Reino de Dios y su justicia, y las demás cosas nos serán añadidas (Mateo 6:33).",
+                        verse: "\"¿De qué le sirve al hombre ganar el mundo entero, si pierde su vida?\" - Mateo 16:26"
+                    }
+                ]
+            },
+            {
+                era: "Descubrimiento de América",
+                description: "Has llegado al siglo XV, cuando los misioneros católicos viajaban al Nuevo Mundo. Eres un misionero que busca evangelizar a las poblaciones nativas.",
+                decisions: [
+                    { 
+                        text: "Respetar la cultura local mientras compartes el Evangelio", 
+                        correct: true,
+                        message: "¡Bien hecho! Los misioneros más efectivos fueron aquellos que respetaron las culturas locales mientras compartían las Buenas Nuevas.",
+                        verse: "\"Háganse todos mis imitadores, como yo lo soy de Cristo\" - 1 Corintios 11:1"
+                    },
+                    { 
+                        text: "Forzar la conversión mediante la imposición cultural", 
+                        correct: false,
+                        message: "Jesús nunca forzó a nadie a seguirlo. Dijo: 'El que quiera venir detrás de mí, que se niegue a sí mismo' (Mateo 16:24).",
+                        verse: "\"El siervo del Señor no debe ser contencioso, sino amable para con todos\" - 2 Timoteo 2:24"
+                    }
+                ]
+            },
+            {
+                era: "Reforma Protestante",
+                description: "Estás en el siglo XVI, durante la Reforma Protestante. La Iglesia Católica enfrenta críticas y divisiones. Debes decidir cómo responder a estos desafíos.",
+                decisions: [
+                    { 
+                        text: "Promover la Contrarreforma y la renovación espiritual dentro de la Iglesia", 
+                        correct: true,
+                        message: "¡Correcto! La Contrarreforma llevó a una renovación espiritual auténtica con santos como Teresa de Ávila e Ignacio de Loyola.",
+                        verse: "\"Renovándose en la actitud de su mente, y vistiéndose del nuevo hombre\" - Efesios 4:23-24"
+                    },
+                    { 
+                        text: "Unirte a los reformistas protestantes por descontento con la Iglesia", 
+                        correct: false,
+                        message: "Jesús fundó una sola Iglesia y oró 'para que todos sean uno' (Juan 17:21). La unidad es esencial para los cristianos.",
+                        verse: "\"Les ruego, hermanos, en el nombre de nuestro Señor Jesucristo, que todos vivan en armonía\" - 1 Corintios 1:10"
+                    }
+                ]
+            },
+            {
+                era: "Época Moderna",
+                description: "Has llegado al siglo XXI, donde la fe enfrenta nuevos desafíos como el secularismo y la indiferencia religiosa. Debes decidir cómo vivir tu fe en el mundo moderno.",
+                decisions: [
+                    { 
+                        text: "Ser testigo de Cristo mediante una vida coherente con el Evangelio", 
+                        correct: true,
+                        message: "¡Excelente! El Papa Francisco nos invita a ser 'discípulos misioneros' que evangelizan con el ejemplo de vida.",
+                        verse: "\"Brille su luz delante de los hombres, para que vean sus buenas obras y glorifiquen a su Padre que está en los cielos\" - Mateo 5:16"
+                    },
+                    { 
+                        text: "Mantener tu fe en privado sin involucrarte en la vida pública", 
+                        correct: false,
+                        message: "Jesús nos envió a 'ir y hacer discípulos a todas las naciones' (Mateo 28:19). La fe debe irradiarse al mundo.",
+                        verse: "\"No se enciende una lámpara para ponerla debajo de un cajón, sino sobre el candelero\" - Mateo 5:15"
+                    }
+                ]
+            }
+        ];
+
+        // Variables del juego
+        let currentEra = 0;
+        let score = 100;
+        let gameCompleted = false;
+
+        // Elementos del DOM
+        const eraTitleElement = document.getElementById('era-title');
+        const eraImageElement = document.getElementById('era-image');
+        const eraDescriptionElement = document.getElementById('era-description');
+        const scoreElement = document.getElementById('score');
+        const finalScoreElement = document.getElementById('final-score');
+        const feedbackElement = document.getElementById('feedback-message');
+        const gameEndElement = document.getElementById('game-end');
+        const bibleVerseElement = document.getElementById('bible-verse');
+        const finalMessageElement = document.getElementById('final-message');
+        const eraDots = document.querySelectorAll('.era-dot');
+        const decisionOptionsContainer = document.getElementById('decision-options');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Inicializar el juego
+        function initGame() {
+            loadEra(currentEra);
+            
+            // Agregar event listeners a los botones de decisión
+            const decisionButtons = document.querySelectorAll('.decision-btn');
+            decisionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (gameCompleted) return;
+                    
+                    const decisionIndex = parseInt(this.getAttribute('data-index'));
+                    makeDecision(decisionIndex);
+                });
+            });
+            
+            // Event listener para el botón de reinicio
+            restartBtn.addEventListener('click', restartGame);
+        }
+
+        // Función para tomar una decisión
+        function makeDecision(decisionIndex) {
+            const decision = gameData[currentEra].decisions[decisionIndex];
+            
+            // Mostrar feedback
+            feedbackElement.textContent = decision.message;
+            feedbackElement.className = 'feedback-message ' + (decision.correct ? 'feedback-positive' : 'feedback-negative');
+            feedbackElement.style.display = 'block';
+            
+            // Actualizar versículo bíblico
+            bibleVerseElement.textContent = decision.verse;
+            
+            // Actualizar puntuación
+            if (decision.correct) {
+                score += 20;
+            } else {
+                score -= 15;
+                if (score < 0) score = 0;
+            }
+            
+            scoreElement.textContent = score;
+            
+            // Preparar siguiente era o finalizar juego
+            setTimeout(() => {
+                currentEra++;
+                
+                if (currentEra < gameData.length) {
+                    loadEra(currentEra);
+                } else {
+                    endGame();
+                }
+            }, 2500);
+        }
+
+        // Función para cargar una nueva era
+        function loadEra(eraIndex) {
+            const era = gameData[eraIndex];
+            
+            eraTitleElement.textContent = era.era;
+            eraImageElement.src = era.image;
+            eraImageElement.alt = era.era;
+            eraDescriptionElement.textContent = era.description;
+            
+            // Actualizar botones de decisión
+            const decisionButtons = document.querySelectorAll('.decision-btn');
+            decisionButtons.forEach((button, index) => {
+                button.textContent = era.decisions[index].text;
+                button.classList.remove('correct', 'incorrect');
+            });
+            
+            // Ocultar feedback
+            feedbackElement.style.display = 'none';
+            
+            // Actualizar indicadores de era
+            eraDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === eraIndex);
+            });
+        }
+
+        // Función para finalizar el juego
+        function endGame() {
+            gameCompleted = true;
+            finalScoreElement.textContent = score;
+            
+            // Mensaje final según puntuación
+            if (score >= 150) {
+                finalMessageElement.textContent = "¡Excelente! Eres un verdadero defensor de la fe católica a través de los tiempos.";
+            } else if (score >= 100) {
+                finalMessageElement.textContent = "¡Buen trabajo! Has demostrado un buen conocimiento de la historia y valores católicos.";
+            } else {
+                finalMessageElement.textContent = "Sigue aprendiendo sobre la fe católica. ¡Cada época tiene lecciones valiosas para nosotros!";
+            }
+            
+            document.querySelector('.game-content').style.display = 'none';
+            gameEndElement.style.display = 'block';
+        }
+
+        // Función para reiniciar el juego
+        function restartGame() {
+            currentEra = 0;
+            score = 100;
+            gameCompleted = false;
+            
+            scoreElement.textContent = score;
+            document.querySelector('.game-content').style.display = 'block';
+            gameEndElement.style.display = 'none';
+            
+            loadEra(currentEra);
+        }
+
+        // Inicializar juego cuando se carga la página
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>

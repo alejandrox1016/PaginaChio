@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Mágico de Cuentos</title>
+    <style>
+        :root {
+            --color-primary: #e3c8a8;
+            --color-secondary: #d7b899;
+            --color-accent: #a67c52;
+            --color-light: #f9f3e9;
+            --color-dark: #8b5a2b;
+            --color-action: #d35400;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Animaciones */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .animated {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            padding: 5px; /* Reducido de 15px */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra más suave */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            text-align: center;
+            padding: 5px; /* Reducido de 10px */
+        }
+        
+        .logo {
+            max-width: 150px; /* Reducido de 250px */
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            margin-top: 5px; /* Espacio reducido */
+        }
+        
+        nav li {
+            margin: 5px 8px; /* Reducido de 10px 15px */
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: bold;
+            font-size: 0.9rem; /* Reducido de 1.2rem */
+            padding: 5px 7px; /* Reducido de 8px 15px */
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        nav a:hover {
+            background-color: var(--color-accent);
+            color: white;
+            transform: translateY(-2px); /* Efecto más sutil */
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        nav a:hover {
+            background-color: var(--color-accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Portada estilo librería */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://placehold.co/1200x600/a67c52/ffffff?text=Mundo+Mágico+de+Cuentos') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        .btn {
+            background-color: var(--color-action);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Secciones generales */
+        section {
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 1200px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            border-bottom: 3px dotted var(--color-accent);
+            padding-bottom: 10px;
+        }
+        
+        /* Cuentos */
+        .cuentos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .cuento-card {
+            background: linear-gradient(145deg, var(--color-primary), var(--color-light));
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cuento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .cuento-imagen {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .cuento-card h3 {
+            color: var(--color-dark);
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+        
+        .cuento-card p {
+            flex-grow: 1;
+            margin-bottom: 15px;
+        }
+        
+        .leer-mas {
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+        
+        .leer-mas:hover {
+            background-color: var(--color-dark);
+            transform: scale(1.05);
+        }
+        
+        /* Página individual de cuento */
+        .pagina-cuento {
+            display: none;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pagina-cuento.activo {
+            display: block;
+        }
+        
+        .imagen-cuento {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contenido-cuento {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .contenido-cuento p {
+            margin-bottom: 15px;
+        }
+        
+        .volver {
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .volver:hover {
+            background-color: var(--color-dark);
+            transform: scale(1.05);
+        }
+        
+        /* Juegos */
+        .juegos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .juego-card {
+            background: linear-gradient(145deg, var(--color-primary), var(--color-light));
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .juego-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .juego-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: var(--color-accent);
+        }
+        
+        /* Juego de Preguntas */
+        .juego-preguntas {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .pregunta {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .opciones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .opcion {
+            background-color: var(--color-primary);
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .opcion:hover {
+            background-color: var(--color-secondary);
+            transform: scale(1.03);
+        }
+        
+        .opcion.correcta {
+            background-color: #8bc34a;
+            color: white;
+        }
+        
+        .opcion.incorrecta {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .resultado {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .puntuacion {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            color: var(--color-dark);
+        }
+        
+        /* Videos */
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .video-card {
+            background: linear-gradient(145deg, var(--color-primary), var(--color-light));
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .video-thumb {
+            width: 100%;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .video-thumb::after {
+            content: "▶";
+            position: absolute;
+            font-size: 3rem;
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .video-info {
+            padding: 15px;
+        }
+        
+        /* Foro y Encuestas */
+        .foro-container, .encuesta-container {
+            background: linear-gradient(145deg, var(--color-primary), var(--color-light));
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--color-secondary);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--color-dark);
+            transform: scale(1.05);
+        }
+        
+        /* Juegos para menores de 6 */
+        .juegos-peques-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .juego-peque-card {
+            background: linear-gradient(145deg, var(--color-primary), var(--color-light));
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .juego-peque-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 5px solid var(--color-accent);
+        }
+        
+        /* Elementos decorativos */
+        .decoracion {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .estrella {
+            position: absolute;
+            background-color: var(--color-accent);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        
+        .circulo {
+            position: absolute;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.4rem;
+            }
+            
+            .cuentos-container, .juegos-container, .videos-container, .juegos-peques-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .opciones {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos decorativos de fondo -->
+    <div class="decoracion estrella" style="width: 50px; height: 50px; top: 10%; left: 5%; animation: spin 20s linear infinite;"></div>
+    <div class="decoracion circulo" style="width: 70px; height: 70px; top: 15%; right: 7%; animation: float 7s ease-in-out infinite;"></div>
+    <div class="decoracion estrella" style="width: 40px; height: 40px; bottom: 20%; left: 10%; animation: bounce 5s ease-in-out infinite;"></div>
+    <div class="decoracion circulo" style="width: 60px; height: 60px; bottom: 15%; right: 8%; animation: spin 15s linear infinite;"></div>
+
+    <header>
+        <div class="logo-container">
+         <alt= Mundo Mágico de Cuentos class="logo animated">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#portada">Inicio</a></li>
+                <li><a href="#cuentos">Cuentos</a></li>
+                <li><a href="#juegos">Juegos</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#foro">Foro</a></li>
+                <li><a href="#encuestas">Encuestas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Nueva portada estilo librería -->
+        <div class="hero" id="portada">
+            <h1>⛪Un mundo de enseñanza⛪</h1>
+            <p>Descubre y disfruta de cuentos infantiles en línea</p>
+            <a href="#cuentos" class="btn pulse">Explorar Cuentos</a>
+        </div>
+
+        <section id="cuentos">
+            <h2>Cuentos de los primeros tiempos</h2>
+            <div class="cuentos-container">
+                <!-- Cuentos chistosos -->
+                <div class="cuento-card" onclick="mostrarCuento(1)">
+                    <img src="creación.png" alt="La creación" class="cuento-imagen">
+                    <h3>La creación</h3>
+                    <p>Dios creó el mundo con amor, luz y alegría. Todo lo hizo bueno y hermoso, y nos dio la tarea de cuidarlo. ¡Somos parte de una creación maravillosa!</p>
+                    <button class="leer-mas">Leer más</button>
+                </div>
+                
+                <div class="cuento-card" onclick="mostrarCuento(2)">
+                    <img src="creación.png" alt="Adán y Eva en el jardín" class="cuento-imagen">
+                    <h3>Adán y Eva en el jardín</h3>
+                    <p>Adán y Eva fueron los primeros que Dios creó. Vivían en un jardín hermoso y eran muy felices. Pero un día desobedecieron a Dios y comieron del fruto prohibido. Aunque se equivocaron, Dios los siguió amando siempre.</p>
+                    <button class="leer-mas">Leer más</button>
+                </div>
+                
+               <div class="cuento-card" onclick="mostrarCuento(3)">
+                    <img src="creación.png" alt="Caín y Abel" class="cuento-imagen">
+                    <h3>Caín y Abel</h3>
+                    <p>Caín y Abel eran hermanos. Ambos ofrecieron regalos a Dios, pero Abel lo hizo con amor sincero y Caín con envidia. Esto trajo una gran lección sobre el valor de dar con el corazón.</p>
+                    <button class="leer-mas">Leer más</button>
+                </div>
+
+                <div class="cuento-card" onclick="mostrarCuento(4)">
+                    <img src="creación.png" alt="Dios llama a Abraham" class="cuento-imagen">
+                    <h3>Dios llama a Abraham</h3>
+                    <p>Dios le pidió a Abraham dejar su tierra y confiar en Él. Con fe, Abraham obedeció y partió hacia una nueva tierra que Dios le prometió.</p>
+                    <button class="leer-mas">Leer más</button>
+                </div>
+                <div class="cuento-card" onclick="mostrarCuento(5)">
+                    <img src="creación.png" alt="Dios prueba la fe de Abraham" class="cuento-imagen">
+                    <h3>Dios prueba la fe de Abraham</h3>
+                    <p>Dios le pidió a Abraham una gran prueba de confianza. Aunque fue muy difícil, Abraham demostró su fe y Dios le mostró que siempre cumple sus promesas.</p>
+                    <button class="leer-mas">Leer más</button>
+                </div>
+                <div class="cuento-card" onclick="mostrarCuento(6)">
+                    <img src="virgen.png" alt="El ángel anuncia a María" class="cuento-imagen">
+                    <h3>El ángel anuncia a María</h3>
+                    <p>Un ángel visitó a María con un mensaje especial: sería la mamá de Jesús, el Hijo de Dios. Ella dijo “sí” con amor y confianza.</p>
+                    <button class="leer-mas">Leer más</button>
+                </div>
+                <div class="cuento-card" onclick="mostrarCuento(7)">
+    <img src="virgen.png" alt="El nacimiento de Jesús" class="cuento-imagen">
+    <h3>El nacimiento de Jesús</h3>
+    <p>En Belén, en un humilde establo, nació el niño Jesús. Los pastores y los ángeles se llenaron de alegría al anunciar la llegada del Salvador.</p>
+    <button class="leer-mas">Leer más</button>
+                </div>
+                <div class="cuento-card" onclick="mostrarCuento(8)">
+    <img src="virgen.png" alt="Jesús anuncia el Reino de Dios" class="cuento-imagen">
+    <h3>Jesús anuncia el Reino de Dios</h3>
+    <p>Jesús enseñaba que el Reino de Dios está cerca. Con parábolas, explicó que comienza en lo pequeño y crece con el amor en nuestros corazones.</p>
+    <button class="leer-mas">Leer más</button>
+                 </div>
+                 <div class="cuento-card" onclick="mostrarCuento(9)">
+    <img src="virgen.png" alt="Las bodas de Caná" class="cuento-imagen">
+    <h3>Las bodas de Caná</h3>
+    <p>En una boda en Caná, Jesús convirtió el agua en vino. Fue su primer milagro y todos se sorprendieron al ver el poder del amor de Dios.</p>
+    <button class="leer-mas">Leer más</button>
+                 </div>
+                 <div class="cuento-card" onclick="mostrarCuento(10)">
+    <img src="esperanza.png" alt="La institución de la Eucaristía" class="cuento-imagen">
+    <h3>La institución de la Eucaristía</h3>
+    <p>En la Última Cena, Jesús compartió el pan y el vino con sus discípulos, entregándoles el regalo más grande: la Eucaristía.</p>
+    <button class="leer-mas">Leer más</button>
+                 </div>
+                 <div class="cuento-card" onclick="mostrarCuento(11)">
+    <img src="esperanza.png" alt="La resurrección de Jesús" class="cuento-imagen">
+    <h3>La resurrección de Jesús</h3>
+    <p>Al tercer día, Jesús resucitó y la tumba quedó vacía. Los ángeles anunciaron la gran noticia: ¡Jesús vive para siempre!</p>
+    <button class="leer-mas">Leer más</button>
+                 </div>
+                 <div class="cuento-card" onclick="mostrarCuento(12)">
+    <img src="esperanza.png" alt="Una amistad que enseña" class="cuento-imagen">
+    <h3>Una amistad que enseña</h3>
+    <p>Franco, un ornitorrinco solitario, encontró en Lola una amiga que lo ayudó a creer en sí mismo y a descubrir lo especial que era.</p>
+    <button class="leer-mas">Leer más</button>
+                 </div>
+             </div>
+        </section>
+
+        <!-- Páginas individuales de cuentos -->
+        <div id="paginas-cuentos">
+            <!-- Página 1 -->
+<div class="pagina-cuento" id="cuento-1">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>El comienzo de todo</h2>
+    <img src="imagenes/creacion 2.png" alt="Dios creando el mundo" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>En el principio, cuando no existía el tiempo, ni el cielo, ni la tierra, Dios habló... y su voz llenó el silencio.</p>
+        <p>—Que exista la luz —dijo.</p>
+        <p>Y la luz nació, suave como el amanecer. Dios separó la luz de la oscuridad, y llamó Día a la luz, y Noche a la sombra. Fue el primer día.</p>
+        <p>Luego, creó el cielo, amplio y azul, colgado sobre las aguas como un manto invisible. Así pasó el segundo día.</p>
+        <p>Al tercer día, la tierra surgió entre los mares, y brotaron árboles altos, flores de mil colores y frutos dulces como la miel.</p>
+        <p>El cuarto día, Dios encendió el sol para alumbrar el día, la luna para cuidar la noche, y sembró estrellas como luciérnagas eternas.</p>
+        <p>En el quinto día, llenó los cielos de aves que cantaban y los mares de peces que danzaban bajo el agua.</p>
+        <p>Al sexto día, creó todos los animales de la tierra, grandes y pequeños, y por último, al ser humano. A su imagen y semejanza lo hizo, con sabiduría en su mente y amor en su corazón.</p>
+        <p>Y vio Dios todo lo que había hecho... y era hermoso, bueno, perfecto.</p>
+        <p>En el séptimo día, descansó. No porque estuviera cansado, sino para que nosotros también aprendamos a detenernos, mirar el cielo y agradecer.</p>
+        <p><strong>Enseñanza:</strong> Este cuento nos recuerda que todo lo que existe fue creado con amor, orden y belleza. Cada árbol, cada estrella y cada persona son parte de un gran regalo. Nuestro deber es cuidarlo con ternura y gratitud.</p>
+    </div>
+</div>
+<!-- Página 2 -->
+<div class="pagina-cuento" id="cuento-2">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>El jardín y la promesa</h2>
+    <img src="imagenes/adan.jpeg" alt="Adán y Eva en el jardín" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>En un rincón perfecto del mundo, Dios plantó un jardín lleno de vida. Lo llamó Edén. Allí, cada flor, cada fruto y cada rincón hablaban de Su amor.</p>
+        <p>En ese lugar vivían Adán y Eva, los primeros seres humanos. Caminaban junto a Dios, reían entre los árboles y cuidaban todo con alegría.</p>
+        <p>Dios les dijo con dulzura: —Pueden comer de todos los árboles del jardín, excepto uno: el árbol del conocimiento del bien y del mal. Si comen de él, el dolor y la tristeza entrarán en el mundo.</p>
+        <p>Adán y Eva escucharon... pero un día, una serpiente astuta les habló al oído:</p>
+        <p>—¿De verdad Dios les dijo que no coman de ese árbol? No morirán. Al contrario, sabrán cosas grandes, como Dios.</p>
+        <p>Eva miró el fruto. Era hermoso, brillante, tentador. Tomó uno, lo probó, y luego le dio a Adán. En ese instante, algo cambió.</p>
+        <p>Ya no se sintieron libres ni alegres. Se escondieron entre los árboles, asustados y avergonzados.</p>
+        <p>Dios los llamó con voz triste: —¿Qué han hecho?</p>
+        <p>Adán culpó a Eva, y Eva a la serpiente. Pero la decisión había sido suya.</p>
+        <p>Dios los envió fuera del jardín, no por enojo, sino porque el Edén ya no era lugar para el dolor. Sin embargo, les dio ropa, promesas... y su amor nunca se apartó de ellos.</p>
+        <p><strong>Enseñanza:</strong> Este cuento nos enseña que nuestras decisiones tienen consecuencias. Pero también que, aunque nos equivoquemos, Dios no deja de amarnos. Siempre podemos aprender, corregir y volver a empezar con Su ayuda.</p>
+    </div>
+</div>
+
+<!-- Página 3 -->
+<div class="pagina-cuento" id="cuento-3">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>Dos hermanos y un corazón</h2>
+    <img src="imagenes/cain.png" alt="Caín y Abel" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>Después de salir del Jardín del Edén, Adán y Eva tuvieron dos hijos. El mayor se llamaba Caín, y el menor, Abel.</p>
+        <p>Caín trabajaba la tierra, sembrando y cosechando. Abel cuidaba ovejas, guiándolas con ternura entre los pastos verdes.</p>
+        <p>Un día, ambos decidieron ofrecer un regalo a Dios. Caín llevó frutos de su cosecha. Abel, lo mejor de sus ovejas. Ambos pusieron sus ofrendas con manos temblorosas y corazones sinceros... o casi.</p>
+        <p>Dios miró con agrado el regalo de Abel, porque lo dio con amor verdadero. Pero Caín solo cumplía, sin alegría, sin entrega. Su corazón no estaba en paz.</p>
+        <p>Caín sintió envidia, y su rostro se oscureció como el cielo antes de una tormenta.</p>
+        <p>Dios le habló con cariño: —¿Por qué estás enojado? Si haces lo bueno, serás aceptado. Pero si dejas que el enojo te guíe, el mal puede atraparte.</p>
+        <p>Pero Caín no escuchó. Llamó a su hermano al campo... y allí, lo lastimó. Abel ya no volvió a casa.</p>
+        <p>Dios lo buscó con voz suave pero firme: —¿Dónde está tu hermano?</p>
+        <p>Caín respondió: —No lo sé. ¿Acaso soy su guardián?</p>
+        <p>Dios sabía la verdad. Castigó a Caín, pero no lo abandonó. Puso una señal sobre él para protegerlo, porque aunque había hecho mal, seguía siendo hijo suyo.</p>
+        <p><strong>Moraleja:</strong> Este cuento nos enseña que el enojo y la envidia pueden llevarnos a hacer cosas que lastiman. Pero también que Dios nos corrige con justicia y nos ofrece siempre la oportunidad de cambiar y hacer el bien.</p>
+    </div>
+</div>
+<!-- Página 4 -->  
+<div class="pagina-cuento" id="cuento-4">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>Dios llama a Abram</h2>
+    <img src="imagenes/abraam.png" alt="Dios llama a Abram" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>Abram vivía en una ciudad llamada Ur, donde todos tenían sus casas y familias.</p>
+        <p>Un día, Dios le habló con una voz llena de amor y le dijo:</p>
+        <p>—Abram, deja tu tierra y tu casa. Yo te mostraré un nuevo lugar.</p>
+        <p>Dios le prometió: “Haré de ti una gran nación, te bendeciré y tu nombre será conocido”.</p>
+        <p>Abram no sabía a dónde iría, pero confió en Dios.</p>
+        <p>Junto con su esposa Sarai y su sobrino Lot, empacaron sus cosas y emprendieron el viaje.</p>
+        <p>Cada paso que daba, Abram sentía que Dios lo cuidaba.</p>
+        <p>Cuando llegaron a la tierra de Canaán, Abram levantó un altar y agradeció a Dios por guiarlo.</p>
+        <p><strong>Enseñanza:</strong> La historia de Abram nos enseña a confiar en Dios, aunque no sepamos todo el camino. Él siempre cumple sus promesas.</p>
+    </div>
+</div>
+<!-- Página 5 -->  
+<div class="pagina-cuento" id="cuento-5">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>Dios prueba la fe de Abraham</h2>
+    <img src="imagenes/isaac.png" alt="Dios prueba la fe de Abraham" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>Abraham y su hijo Isaac eran muy felices juntos. Isaac era el regalo más especial que Dios les había dado.</p>
+        <p>Un día, Dios quiso saber cuánto confiaba Abraham en Él y le pidió algo muy difícil.</p>
+        <p>—Abraham —dijo Dios—, llévame a tu hijo Isaac y entrégamelo en ofrenda.</p>
+        <p>El corazón de Abraham se puso triste, pero decidió obedecer porque confiaba en Dios.</p>
+        <p>Al día siguiente, Abraham e Isaac caminaron hacia una montaña. Llevaban madera y fuego para la ofrenda.</p>
+        <p>—Papá —preguntó Isaac—, ¿y el cordero para el sacrificio?</p>
+        <p>Abraham lo miró con ternura y le dijo: —Dios mismo nos dará el cordero, hijo mío.</p>
+        <p>Cuando Abraham se preparaba para obedecer, ¡un ángel lo llamó desde el cielo!</p>
+        <p>—¡Abraham, no hagas daño a tu hijo! Ahora sé que confías en Dios de todo corazón.</p>
+        <p>En ese momento, Abraham vio un carnero atrapado en los arbustos y lo ofreció en lugar de Isaac.</p>
+        <p>Abraham abrazó fuerte a su hijo, y juntos agradecieron a Dios.</p>
+        <p><strong>Enseñanza:</strong> La historia nos enseña que confiar en Dios siempre trae bendiciones y que Él nunca nos abandona.</p>
+    </div>
+</div>
+<!-- Página 6 -->  
+<div class="pagina-cuento" id="cuento-6">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>El ángel visita a María</h2>
+    <img src="imagenes/anuncio.png" alt="El ángel anuncia a María" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>En un pequeño pueblo llamado Nazaret vivía una joven buena y amable. Su nombre era María.</p>
+        <p>Una tarde tranquila, mientras María estaba en casa, algo maravilloso sucedió.</p>
+        <p>De pronto, apareció un ángel brillante que llenó la habitación de luz.</p>
+        <p>—¡Alégrate, María! —dijo el ángel—. Dios está contigo y te ha elegido para algo muy especial.</p>
+        <p>María se sorprendió mucho y preguntó: —¿Qué significa todo esto?</p>
+        <p>El ángel sonrió y respondió: —Tendrás un hijo. Le pondrás por nombre Jesús. Él será el Hijo de Dios y traerá salvación a todos.</p>
+        <p>María escuchó con atención y, con un corazón humilde, contestó: —Yo soy la sierva del Señor. Que se haga en mí lo que Dios quiere.</p>
+        <p>El ángel desapareció, y María sintió una gran paz y alegría en su corazón.</p>
+        <p><strong>Moraleja:</strong> La historia de María nos enseña a confiar en Dios con amor y a decir “sí” a sus planes, aunque nos sorprendan.</p>
+    </div>
+</div>
+<!-- Página 7 -->  
+<div class="pagina-cuento" id="cuento-7">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>El nacimiento de Jesús</h2>
+    <img src="imagenes/nacimiento.png" alt="El nacimiento de Jesús" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>José y María viajaron a un pueblito llamado Belén. María esperaba un bebé muy especial.</p>
+        <p>Cuando llegaron, todas las posadas estaban llenas y no había lugar para ellos.</p>
+        <p>Al final, encontraron un establo con animales, y allí tuvieron que quedarse.</p>
+        <p>Esa noche tranquila y llena de estrellas, nació el niño Jesús.</p>
+        <p>María lo arropó con cariño y lo acostó en un pesebre, donde comen los animalitos.</p>
+        <p>Cerca de allí, unos pastores cuidaban sus ovejas. De repente, el cielo se iluminó y un ángel les anunció:</p>
+        <p>—¡Hoy ha nacido el Salvador, el Hijo de Dios!</p>
+        <p>Los pastores corrieron alegres al establo y encontraron al niño Jesús, acostado en el pesebre.</p>
+        <p>Se arrodillaron, lo adoraron y cantaron llenos de felicidad.</p>
+        <p><strong>Enseñanza:</strong> El nacimiento de Jesús nos recuerda que lo más grande puede llegar en lo más sencillo. Dios vino al mundo para estar cerca de todos.</p>
+    </div>
+</div>
+<!-- Página 8 -->  
+<div class="pagina-cuento" id="cuento-8">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>Jesús anuncia el Reino de Dios</h2>
+    <img src="imagenes/jesus.png" alt="Jesús anuncia el Reino de Dios" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>Jesús caminaba por pueblos y ciudades hablando a la gente de parte de Dios.</p>
+        <p>Un día dijo con alegría: —El Reino de Dios ya está cerca. ¡Ábranse de corazón y crean en la buena noticia!</p>
+        <p>Las personas lo escuchaban con mucha atención. Jesús contaba historias, llamadas parábolas, para explicar cómo era ese Reino.</p>
+        <p>—El Reino de Dios —decía— es como una semillita muy pequeña. Cuando se siembra, crece y se convierte en un árbol grande donde los pájaros hacen su nido.</p>
+        <p>—El Reino de Dios es también como la levadura en la masa: aunque no se ve, hace crecer el pan.</p>
+        <p>La gente entendía que el Reino no era un castillo ni un lugar lejano, sino vivir con amor, perdón y alegría en el corazón.</p>
+        <p>Jesús sonreía y decía: —Cuando aman al prójimo y hacen el bien, ahí está el Reino de Dios.</p>
+        <p><strong>Enseñanza:</strong> Jesús nos enseña que el Reino de Dios empieza en lo pequeño y crece con el amor que damos a los demás.</p>
+    </div>
+</div>
+<!-- Página 9 -->  
+<div class="pagina-cuento" id="cuento-9">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>Las bodas de Caná</h2>
+    <img src="imagenes/boda.png" alt="Las bodas de Caná" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>Un día, Jesús fue invitado a una boda en un pueblo llamado Caná. Allí estaba su mamá, María, y también sus discípulos.</p>
+        <p>La fiesta estaba llena de música, risas y comida rica. Todos bailaban muy contentos.</p>
+        <p>De pronto, María se dio cuenta de algo: ¡se había acabado el vino de la fiesta!</p>
+        <p>María fue donde Jesús y le dijo con ternura: —Hijo, ya no tienen vino.</p>
+        <p>Jesús la miró y luego pidió a los sirvientes: —Llenen esas tinajas grandes con agua.</p>
+        <p>Los sirvientes obedecieron y llenaron las tinajas hasta arriba.</p>
+        <p>Cuando sacaron un poco y lo llevaron al encargado de la fiesta, ¡el agua se había convertido en vino delicioso!</p>
+        <p>Todos se sorprendieron y dijeron: —¡Este es el mejor vino, lo han guardado para el final!</p>
+        <p>Los discípulos vieron este milagro y creyeron aún más en Jesús.</p>
+        <p><strong>Enseñanza:</strong> Jesús siempre escucha nuestras necesidades y con su amor transforma lo sencillo en algo maravilloso.</p>
+    </div>
+</div>
+<!-- Página 10 -->  
+<div class="pagina-cuento" id="cuento-10">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>La institución de la Eucaristía</h2>
+    <img src="imagenes/cena.png" alt="La institución de la Eucaristía" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>Jesús se reunió con sus amigos, los discípulos, para celebrar la Pascua. Era una cena muy especial.</p>
+        <p>Mientras estaban a la mesa, Jesús tomó un pan, lo partió y les dijo con amor:</p>
+        <p>—Tomen y coman, este es mi Cuerpo, que se entrega por ustedes.</p>
+        <p>Luego levantó una copa con vino y les dijo:</p>
+        <p>—Tomen y beban, esta es mi Sangre, que se derrama por todos para el perdón de los pecados.</p>
+        <p>Los discípulos lo miraban asombrados y guardaron esas palabras en su corazón.</p>
+        <p>Jesús añadió: —Hagan esto en memoria de mí.</p>
+        <p>Así, Jesús nos regaló la Eucaristía, para que siempre podamos recibirlo y sentirlo cerca en nuestro corazón.</p>
+        <p><strong>Enseñanza:</strong> La Eucaristía es el regalo de amor más grande de Jesús. Nos recuerda que Él siempre está con nosotros.</p>
+    </div>
+</div>
+<!-- Página 11 -->  
+<div class="pagina-cuento" id="cuento-11">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>La resurrección de Jesús</h2>
+    <img src="imagenes/resucito.png" alt="La resurrección de Jesús" class="imagen-cuento">
+    <div class="contenido-cuento">
+        <p>Después de que Jesús murió, sus amigos lo pusieron en una tumba y estaban muy tristes.</p>
+        <p>Al tercer día, muy temprano, unas mujeres fueron a visitarlo.</p>
+        <p>Cuando llegaron, vieron que la piedra de la tumba estaba movida… ¡y estaba vacía!</p>
+        <p>De pronto, un ángel vestido de blanco apareció y les dijo:</p>
+        <p>—No tengan miedo. Jesús no está aquí, ¡ha resucitado!</p>
+        <p>Las mujeres corrieron a contarles a los discípulos la gran noticia.</p>
+        <p>Poco después, Jesús mismo se apareció a sus amigos y les dijo con una sonrisa:</p>
+        <p>—La paz esté con ustedes.</p>
+        <p>Ellos se llenaron de alegría, porque Jesús estaba vivo y nunca más los dejaría solos.</p>
+        <p><strong>Enseñanza:</strong> La resurrección nos recuerda que el amor de Dios es más fuerte que la tristeza y que Jesús vive siempre en nuestros corazones.</p>
+    </div>
+</div>
+<!-- Página 12 -->
+<div class="pagina-cuento" id="cuento-12">
+    <button class="volver" onclick="volverALista()">← Volver a cuentos</button>
+    <h2>Una amistad que enseña</h2>
+    <img src="1.jpeg.png" alt="Una amistad que enseña" class="imagen-cuento">
+    <div class="contenido-cuento">  
+                    <p>Había una vez, en una selva lejana, un pueblecito llamado Troncolandia, donde vivían muchos animales muy felices.</p>
+                    <p>Los pequeños iban a la escuela y todos eran muy unidos, excepto uno: Franco, el ornitorrinco. Franco era muy solitario, ya que los demás pensaban que era raro por tener pico de pato, cuerpo de nutria, cola de castor y patas como de rana. Esto lo hacía sentir triste y frustrado, especialmente porque además, en la escuela no le iba bien.</p>
+                    <p>Él siempre prestaba atención a las clases de la maestra Búfalo, pero simplemente no lograba comprenderlas.</p>
+                    <p>Un día, la maestra presentó a una nueva alumna. Su nombre era Lola, y pertenecía a una especie llamada Quokka, conocida por ser muy feliz y siempre dispuesta a ayudar.</p>
+                    <p><strong>Lola:</strong> Hola, me da mucho gusto conocerlos a todos. Espero que podamos llevarnos muy bien —dijo con una gran sonrisa en su rostro.</p>
+                    <p>De inmediato fue a su asiento y todos comenzaron a saludarla. Observaba con curiosidad a todos, en especial a Franco, quien tímidamente solo le sonrió.</p>
+                    <p>Llegó el receso y todos salieron a jugar con los juguetes, menos Franco, que se quedó observando desde lejos. Lola, al verlo solo, se acercó con curiosidad.</p>
+                    <p><strong>Lola:</strong> Hola Franco, ¿por qué estás aquí solo? ¡Ven a jugar con nosotros.</p>
+                    <p><strong>Franco:</strong> Es que estoy muy cansado, prefiero quedarme aquí y observar.</p>
+                    <p><strong>Lola:</strong> Está bien, pero cuando quieras, ven a jugar con nosotros.</p>
+                    <p><strong>Franco:</strong> Sí, ahí estaré.</p>
+                    <p>Al terminar la escuela, Franco se dirigió a casa preocupado por la tarea de matemáticas. Al llegar, fue corriendo con sus padres.</p>
+                    <p><strong>Franco:</strong> ¡Mamá, papá! Me dejaron tarea de matemáticas. ¿Pueden ayudarme?</p>
+                    <p><strong>Mamá Ornitorrinco:</strong> Ay hijito, ojalá pudiéramos ayudarte, pero tenemos que ir al río a construir madrigueras para pescar más fácilmente.</p>
+                    <p><strong>Papá Ornitorrinco:</strong> Mamá tiene razón, Franco. Trata de hacerla tú solo, tenemos que salir ya.</p>
+                    <p><strong>Franco:</strong> Está bien…</p>
+                    <p>Franco se sintió decepcionado, deseaba que alguien le explicara las matemáticas. Al día siguiente, la maestra pidió la tarea.</p>
+                    <p><strong>Maestra Búfalo:</strong> Buenos días niños, hoy veremos la página 37. Pero antes, entreguen la tarea de ayer.</p>
+                    <p>Franco, avergonzado, se acercó a la maestra.</p>
+                    <p><strong>Franco:</strong> Disculpe maestra, no hice la tarea. Por más que lo intenté, no pude entenderla.</p>
+                    <p><strong>Maestra Búfalo:</strong> Ay, Franco. Quisiera ayudarte más, pero tengo que atender a muchos alumnos. Sin embargo, siempre puedes preguntarme si no entiendes algo.</p>
+                    <p>Entonces, Lola se levantó de su asiento con una gran sonrisa y dijo:</p>
+                    <p><strong>Lola:</strong> Maestra, yo podría ayudarle a Franco a entender mejor las clases y también enseñarle matemáticas.</p>
+                    <p>Franco se sintió feliz. Por fin alguien lo ayudaría. Estaba tan emocionado que dio un pequeño saltito.</p>
+                    <p>Desde entonces, Lola y Franco pasaban los recreos estudiando en el salón. A ella no le importaba perderse los juegos si eso significaba ayudar a su nuevo amigo. Con el tiempo, se hicieron grandes amigos.</p>
+                    <p>Un día, mientras estudiaban, Franco le preguntó:</p>
+                    <p><strong>Franco:</strong> ¿Por qué me quisiste ayudar? ¿No te parezco raro?</p>
+                    <p><strong>Lola:</strong> ¿Por qué serías raro? Eres diferente, como todos aquí. Nadie es igual. Todos necesitamos ayuda a veces, y yo quise estar para ti.</p>
+                    <p><strong>Franco:</strong> Gracias por ser así conmigo. Espero que nunca cambies, porque eres alguien muy especial.</p>
+                    <p>Lola le sonrió, y ambos continuaron estudiando. Con el tiempo, las matemáticas dejaron de ser difíciles para Franco, y cada día se sentía más motivado en clase.</p>
+                    <p>El examen final se acercaba, y Franco estaba nervioso.</p>
+                    <p><strong>Franco:</strong> Estoy un poco nervioso… No sé si podré con todo.</p>
+                    <p><strong>Lola:</strong> No te preocupes. Hemos estudiado mucho y sé que lo harás muy bien. ¡Tú puedes!</p>
+                    <p>Entraron al salón, sacaron sus útiles y comenzaron el examen. Las horas pasaron y ambos terminaron, emocionados por saber su nota.</p>
+                    <p><strong>Maestra Búfalo:</strong> Ya tengo los exámenes calificados. Todos lo hicieron muy bien. Pero quiero felicitar a un alumno en especial: ¡Franco! Sacaste un 10 en el examen.</p>
+                    <p>Franco se levantó feliz y dijo:</p>
+                    <p><strong>Franco:</strong> Muchas gracias, maestra. Pero también quiero agradecer a mi amiga Lola, por apoyarme siempre.</p>
+                    <p><strong>Lola:</strong> De nada, Franco. Me alegra mucho haber sido de ayuda. Espero que siempre seamos grandes amigos.</p>
+                    <p>Ambos se dieron un gran abrazo. Franco, muy emocionado, corrió a casa.</p>
+                    <p><strong>Franco:</strong> ¡Mamá, papá! ¡Saqué un 10 en el examen!</p>
+                    <p><strong>Mamá Ornitorrinco:</strong> ¿En serio? ¡Wow, hijo! Te felicito, estamos muy orgullosos de ti.</p>
+                    <p><strong>Papá Ornitorrinco:</strong> Exacto, Franco. Discúlpanos por no estar siempre, pero eres muy inteligente y capaz de muchas cosas.</p>
+                    <p><strong>Franco:</strong> Muchas gracias, prometo esforzarme siempre más.</p>
+                    <p>Contento, Franco se fue a dormir. Al día siguiente, sus compañeros se acercaron a él, arrepentidos.</p>
+                    <p>—Lo sentimos, Franco. Perdónanos por tratarte diferente y no apoyarte.</p>
+                    <p>—Sí, Franco. Discúlpanos...</p>
+                    <p>Franco, con una sonrisa tímida, respondió:</p>
+                    <p><strong>Franco:</strong> Está bien, los perdono. Ojalá ahora todos nos llevemos bien y podamos ayudarnos entre todos.</p>
+                    <p>Y así, Franco, Lola y todos los demás salieron a jugar juntos, sin excluir a nadie. Todos entendieron que cada uno es único, especial y aprende de forma distinta. Y eso no es malo… ¡eso nos hace especiales!</p>
+                    <p><strong>FIN.</strong></p>
+                    <p><strong>Enseñanza:</strong> Este cuento nos recuerda que todos somos diferentes y especiales a nuestra manera. No importa si aprendemos más lento o si somos distintos a los demás: lo importante es apoyarnos, ayudarnos y valorar lo único que hay en cada uno. La amistad y la solidaridad hacen que todos podamos crecer y brillar.</p>
+            </div>
+        </div>
+
+        <section id="juegos">
+            <h2>Juegos Divertidos</h2>
+            <div class="juegos-container">
+                <div class="juego-card" onclick="mostrarJuego('preguntas')">
+                    <div class="juego-icon">❓</div>
+                    <h3>Preguntas y Respuestas</h3>
+                    <p>Pon a prueba lo que sabes sobre nuestros cuentos</p>
+                </div>
+                
+                <div class="juego-card" onclick="mostrarJuego('tortuga')">
+                    <div class="juego-icon">🐢</div>
+                    <h3>Corre con la Tortuga</h3>
+                    <a href="deepseek_html_20250824_cd6b34.html">¡Ayuda a la tortuga a esquivar!</a> 
+                </div>
+                
+                <div class="juego-card" onclick="mostrarJuego('El Viajero del Tiempo Católico')">
+                    <div class="juego-icon">✈</div>
+                    <h3>El Viajero del Tiempo Católico</h3>
+                    <a href="deepseek_html_20250825_ad21ea (1).html">El Viajero del Tiempo Católico</a>
+                </div>
+                
+                <div class="juego-card" onclick="mostrarJuego('canta-lucas')">
+                    <div class="juego-icon">🎤</div>
+                    <h3>Canta con Lucas</h3>
+                    <a href="rapero.html">Canta con lucas en misionero</a>
+                </div>
+            </div>
+            
+            <!-- Juego de Preguntas y Respuestas -->
+            <div id="juego-preguntas" class="juego-preguntas" style="display: none;">
+                <h3>Preguntas sobre los Cuentos</h3>
+                <div class="pregunta" id="texto-pregunta">¿Qué hacía Frigo cada vez que abrían su puerta?</div>
+                <div class="opciones" id="contenedor-opciones">
+                    <div class="opcion" onclick="seleccionarOpcion(0)">La luz</div>
+                    <div class="opcion" onclick="seleccionarOpcion(1)">El árbol del conocimiento del bien y del mal</div>
+                    <div class="opcion" onclick="seleccionarOpcion(2)">Incienso y especias</div>
+                    <div class="opcion" onclick="seleccionarOpcion(3)">Canaán</div>
+                    <div class="opcion" onclick="seleccionarOpcion(4)">Su hijo Isaac</div>
+                    <div class="opcion" onclick="seleccionarOpcion(5)">Que tendría un hijo que sería el Salvador</div>
+                    <div class="opcion" onclick="seleccionarOpcion(6)">En un establo</div>
+                    <div class="opcion" onclick="seleccionarOpcion(7)">Con una semilla pequeña</div>
+                    <div class="opcion" onclick="seleccionarOpcion(8)">Convirtió el agua en vino</div>
+                    <div class="opcion" onclick="seleccionarOpcion(9)">La Eucaristía</div>
+                    <div class="opcion" onclick="seleccionarOpcion(10)">Resucitó</div>
+                    <div class="opcion" onclick="seleccionarOpcion(10)">Que todos somos diferentes y debemos apoyarnos</div>
+
+                </div>
+            </div>
+                <div class="resultado" id="resultado"></div>
+                <div class="puntuacion">Puntuación: <span id="puntuacion">0</span></div>
+                <button class="game-btn" onclick="siguientePregunta()">Siguiente Pregunta</button>
+            </div>
+            
+            <div id="contenedor-juegos"></div>
+        </section>
+
+        <section id="videos">
+            <h2>Videos para ti, pequeño misionero</h2>
+            <div class="videos-container">
+                <div class="video-card" onclick="abrirVideo('https://www.youtube.com/watch?v=qvrvqhgp0Hs')">
+                    <div class="video-thumb" style="background-image: url('video/1.png');"></div>
+                    <div class="video-info">
+                        <h3>Biper y sus Amigos</h3>
+                        <p>Somos soldaditos del señor</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" onclick="abrirVideo('https://www.youtube.com/watch?v=HVKDV1q-x54')">
+                    <div class="video-thumb" style="background-image: url('video/2.png');"></div>
+                    <div class="video-info">
+                        <h3>En el arca de Noé</h3>
+                        <p>Todos cantan Todos bialan</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" onclick="abrirVideo('https://www.youtube.com/watch?v=WsAuZzJw7cc&t=7s')">
+                    <div class="video-thumb" style="background-image: url('video/3.png');"></div>
+                    <div class="video-info">
+                        <h3>historia de la creación</h3>
+                        <p>El amor de Dios es hermoso, nuestro credor</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" onclick="abrirVideo('https://www.youtube.com/watch?v=AVIe9IEmzAw')">
+                    <div class="video-thumb" style="background-image: url('video/4.png');"></div>
+                    <div class="video-info">
+                        <h3>El Conejito🐰</h3>
+                        <p>¡Jesús quiero contarte una cosa!</p>
+                    </div>
+                </div>
+                
+                <div class="video-card" onclick="abrirVideo('https://www.youtube.com/watch?v=t5EUFE9PYdI')">
+                    <div class="video-thumb" style="background-image: url('video/5.png');"></div>
+                    <div class="video-info">
+                        <h3>El Patito Juan</h3>
+                        <p>obedece a tu papá, obedece a tu mamá, si lo haces al señor, larga vida te dara </p>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="abrirVideo('https://www.youtube.com/watch?v=GesDvxuvM68&t=1559s')">
+                    <div class="video-thumb" style="background-image: url('video/6.png');"></div>
+                    <div class="video-info">
+                        <h3>Musica para ti</h3>
+                        <p>¡De los niños del mundo, siempre amigos!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="foro">
+            <h2>Foro de Niños</h2>
+            <div class="foro-container">
+                <p>¿Qué te gustaría que incluyéramos la próxima semana? ¡Déjanos tus ideas!</p>
+                <form id="foro-form">
+                    <div class="form-group">
+                        <label for="nombre">Tu nombre:</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="idea">Tu idea:</label>
+                        <textarea id="idea" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar idea</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="encuestas">
+            <h2>Encuestas</h2>
+            <div class="encuesta-container">
+                <p>¿Cuál es tu cuento favorito?</p>
+                <form id="encuesta-form">
+                    <div class="form-group">
+                        <select id="cuento-favorito" required>
+                            <option value="">Selecciona un cuento</option>
+                            <option value="refrigerador">La creación</option>
+                            <option value="lulu">Adán y Eva en el jardín</option>
+                            <option value="mateo">Caín y Abel</option>
+                            <option value="elisa">Las bodas de Caná</option>
+                            <option value="leon">Una amistad que enseña</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Votar</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="juegos-peques">
+            <h2>Juegos para los más Pequeños (&lt; 6 años)</h2>
+            <div class="juegos-peques-container">
+                <div class="juego-peque-card" onclick="iniciarJuegoColores()">
+                    <h3>Colorea a Jesús</h3>
+                    <p>Haz clic en el color o la forma que se mencione</p>
+                    <a href="deepseek_html_20250825_b05dd9.html">Colorea personajes catolicos</a>
+                    <div class="juego-icon">🎨</div>
+                </div>
+                
+                <div class="juego-peque-card" onclick="iniciarRompecabezas()">
+                    <h3>Rosario misionero</h3>
+                    <p>Puntos por cada misterio/p>
+                    <a href="rosario.html">Juega con el rosario misionero</a>
+                    <div class="juego-icon">⛪</div>
+                </div>
+                
+                <div class="juego-peque-card" onclick="iniciarDiferencias()">
+                    <h3>Conoce a los personajes de la bíblia</h3>
+                    <p>Divertido para cada niño</p>
+                    <a href="deepseek_html_20250825_320ac6.html">Personajes de la Bíblia</a>
+                    <div class="juego-icon">🔍</div>
+                </div>
+                
+                <div class="juego-peque-card" onclick="iniciarSonidos()">
+                    <h3>El arca de noé</h3>
+                    <p>Completa las parejas de animales</p>
+                    <a href="elarcadenoe.html">Diviertete encontrando parejas</a>
+                    <div class="juego-icon">🐣</div>
+                </div>
+            </div>
+            
+            <!-- Aquí se mostrarán los juegos para pequeños -->
+            <div id="contenedor-juegos-peques"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Mundo Mágico de Cuentos - Todos los derechos reservados</p>
+        <p>Diseñado con 💖 para niños curiosos y creativos</p>
+    </footer>
+
+    <script>
+
+      // Datos para el juego de preguntas
+        const preguntas = [
+            {
+                    pregunta: "¿Qué creó Dios en el primer día?",
+                    opciones: ["Los animales", "La luz", "Las plantas", "El sol y la luna"],
+                    respuestaCorrecta: 1
+                },
+                {
+                    pregunta: "¿Qué árbol del Edén estaba prohibido para Adán y Eva?",
+                    opciones: ["El árbol de la vida", "El árbol del conocimiento del bien y del mal", "El árbol de la sabiduría", "El árbol de la eternidad"],
+                    respuestaCorrecta: 1
+                },
+                {
+                    pregunta: "¿Qué ofrenda presentó Abel a Dios?",
+                    opciones: [ "Lo mejor de sus ovejas", "Pan recién horneado", "Frutas de la cosecha", "Incienso y especias"],
+                    respuestaCorrecta: 3
+                },
+                {
+                    pregunta: "¿A qué tierra viajó Abram siguiendo el llamado de Dios?",
+                    opciones: ["Canaán","Egipto", "Babilonia", "Asiria"],
+                    respuestaCorrecta: 0
+                },
+                {
+                    pregunta: "¿Qué le pidió Dios a Abraham que sacrificara?",
+                    opciones: ["Su riqueza", "Su hijo Isaac", "Su esposa Sara", "Su rebaño más valioso"],
+                    respuestaCorrecta: 1
+                },
+                {
+                    pregunta: "¿Qué anunció el ángel a María?",
+                    opciones: ["Que sería reina", "Que tendría un hijo que sería el Salvador", "Que viajaría a Belén", "Que sería muy rica"],
+                    respuestaCorrecta: 1
+                },
+                {
+                    pregunta: "¿Dónde nació Jesús?",
+                    opciones: ["En un palacio", "En una posada", "En un establo", "En una sinagoga"],
+                    respuestaCorrecta: 2
+                },
+                {
+                    pregunta: "¿Con qué comparó Jesús el Reino de Dios?",
+                    opciones: ["Con un castillo majestuoso", "Con una semilla pequeña", "Con un ejército poderoso", "Con un tesoro escondido"],
+                    respuestaCorrecta: 1
+                },
+                {
+                    pregunta: "¿Qué milagro realizó Jesús en las bodas de Caná?",
+                    opciones: ["Convirtió el agua en vino", "Sanó a un enfermo", "Multiplicó los panes", "Caminó sobre el agua"],
+                    respuestaCorrecta: 0
+                },
+                {
+                    pregunta: "¿Qué instituyó Jesús en la Última Cena?",
+                    opciones: ["El bautismo", "La Eucaristía", "El matrimonio", "La confirmación"],
+                    respuestaCorrecta: 1
+                },
+                {
+                    pregunta: "¿Qué sucedió al tercer día después de la muerte de Jesús?",
+                    opciones: ["Los discípulos huyeron", "Resucitó", "Hubo un terremoto", "Apareció un ángel"],
+                    respuestaCorrecta: 1
+                },
+                {
+                    pregunta: "¿Qué enseñanza principal nos deja la historia de Franco y Lola?",
+                    opciones: ["Que debemos ser los mejores en la escuela", "Que todos somos diferentes y debemos apoyarnos", "Que los ornitorrincos son animales extraños", "Que no debemos hacer amigos"],
+                    respuestaCorrecta: 1
+                }
+            ]; 
+
+        let preguntaActual = 0;
+        let puntuacion = 0;
+        let juegoActivo = false;
+
+        // Funciones para los cuentos
+        function mostrarCuento(id) {
+            document.getElementById('cuentos').style.display = 'none';
+            document.getElementById('paginas-cuentos').style.display = 'block';
+            document.getElementById(`cuento-${id}`).classList.add('activo');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function volverALista() {
+            document.getElementById('paginas-cuentos').style.display = 'none';
+            document.querySelectorAll('.pagina-cuento').forEach(pagina => {
+                pagina.classList.remove('activo');
+            });
+            document.getElementById('cuentos').style.display = 'block';
+            
+            // Scroll to cuentos section
+            document.getElementById('cuentos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Funciones para juegos
+        function mostrarJuego(tipo) {
+            // Ocultar todos los juegos primero
+            document.querySelectorAll('.juego-contenedor').forEach(juego => {
+                juego.style.display = 'none';
+            });
+            document.getElementById('juego-preguntas').style.display = 'none';
+            
+            switch(tipo) {
+                case 'preguntas':
+                    document.getElementById('juego-preguntas').style.display = 'block';
+                    iniciarPreguntas();
+                    break;
+                case 'tortuga':
+                    // Implementar juego de la tortuga
+                    alert("Próximamente: Juego de la Tortuga");
+                    break;
+                case 'quien-dijo':
+                    // Implementar juego "Quién lo dijo"
+                    alert("Próximamente: ¿Quién lo dijo?");
+                    break;
+                case 'canta-lucas':
+                    // Implementar juego "Canta con Lucas"
+                    alert("Próximamente: Canta con Lucas");
+                    break;
+            }
+        }
+
+        // Juego de Preguntas y Respuestas
+        function iniciarPreguntas() {
+            preguntaActual = 0;
+            puntuacion = 0;
+            juegoActivo = true;
+            mostrarPregunta();
+        }
+
+        function mostrarPregunta() {
+            if (preguntaActual < preguntas.length) {
+                const pregunta = preguntas[preguntaActual];
+                document.getElementById('texto-pregunta').textContent = pregunta.pregunta;
+                
+                const opcionesContainer = document.getElementById('contenedor-opciones');
+                opcionesContainer.innerHTML = '';
+                
+                pregunta.opciones.forEach((opcion, index) => {
+                    const opcionElement = document.createElement('div');
+                    opcionElement.className = 'opcion';
+                    opcionElement.textContent = opcion;
+                    opcionElement.onclick = () => seleccionarOpcion(index);
+                    opcionesContainer.appendChild(opcionElement);
+                });
+                
+                document.getElementById('resultado').textContent = '';
+                document.getElementById('puntuacion').textContent = puntuacion;
+            } else {
+                // Juego terminado
+                document.getElementById('texto-pregunta').textContent = '¡Juego terminado!';
+                document.getElementById('contenedor-opciones').innerHTML = '';
+                document.getElementById('resultado').textContent = `Obtuviste ${puntuacion} de ${preguntas.length} puntos`;
+                juegoActivo = false;
+            }
+        }
+
+        function seleccionarOpcion(indice) {
+            if (!juegoActivo) return;
+            
+            const pregunta = preguntas[preguntaActual];
+            const opciones = document.querySelectorAll('.opcion');
+            
+            if (indice === pregunta.respuestaCorrecta) {
+                opciones[indice].classList.add('correcta');
+                document.getElementById('resultado').textContent = '¡Correcto!';
+                puntuacion++;
+            } else {
+                opciones[indice].classList.add('incorrecta');
+                opciones[pregunta.respuestaCorrecta].classList.add('correcta');
+                document.getElementById('resultado').textContent = 'Incorrecto. La respuesta correcta es: ' + pregunta.opciones[pregunta.respuestaCorrecta];
+            }
+            
+            document.getElementById('puntuacion').textContent = puntuacion;
+            
+            // Deshabilitar más clics
+            juegoActivo = false;
+        }
+
+        function siguientePregunta() {
+            if (preguntaActual < preguntas.length - 1) {
+                preguntaActual++;
+                juegoActivo = true;
+                mostrarPregunta();
+            } else {
+                // Reiniciar juego
+                iniciarPreguntas();
+            }
+        }
+
+        // Funciones para videos
+        function abrirVideo(url) {
+            if (confirm("¿Estás listo para ver este video? Serás redirigido a YouTube.")) {
+                window.open(url, '_blank');
+            }
+        }
+
+        // Funciones para juegos de menores de 6 años
+        function iniciarJuegoColores() {
+            alert("¡Juego de colores y formas comenzando!");
+            // Implementación del juego aquí
+        }
+
+        function iniciarRompecabezas() {
+            alert("¡Rompecabezas comenzando!");
+            // Implementación del juego aquí
+        }
+
+        function iniciarDiferencias() {
+            alert("¡Encuentra las diferencias comenzando!");
+            // Implementación del juego aquí
+        }
+
+        function iniciarSonidos() {
+            alert("¡Juego de sonidos comenzando!");
+            // Implementación del juego aquí
+        }
+
+        // Manejo de formularios
+        document.getElementById("foro-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("¡Gracias por tu idea! La consideraremos para la próxima semana.");
+            this.reset();
+        });
+
+        document.getElementById("encuesta-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const seleccion = document.getElementById("cuento-favorito").value;
+            alert(`¡Gracias por votar por "${document.getElementById("cuento-favorito").options[document.getElementById("cuento-favorito").selectedIndex].text}"!`);
+            this.reset();
+        });
+
+        // Inicialización
+        window.onload = function() {
+            // Agregar más elementos decorativos
+            for (let i = 0; i < 10; i++) {
+                const tamaño = Math.random() * 30 + 10;
+                const estrella = document.createElement('div');
+                estrella.className = 'decoracion estrella';
+                estrella.style.width = `${tamaño}px`;
+                estrella.style.height = `${tamaño}px`;
+                estrella.style.top = `${Math.random() * 100}%`;
+                estrella.style.left = `${Math.random() * 100}%`;
+                estrella.style.animation = `float ${Math.random() * 10 + 5}s ease-in-out infinite`;
+                document.body.appendChild(estrella);
+            }
+        };
+    </script>
+</body>
+</html>

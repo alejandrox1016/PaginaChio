@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karaoke Católico - El Rapero Lucas</title>
+    <style>
+        :root {
+            --cafe-oscuro: #5D4037;
+            --cafe-medio: #8D6E63;
+            --cafe-claro: #D7CCC8;
+            --cafe-muy-claro: #EFEBE9;
+            --beige: #F5E9DC;
+            --destacado: #FFCC80;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Chilanka', cursive, sans-serif;
+            background: linear-gradient(to bottom, var(--beige), var(--cafe-muy-claro));
+            margin: 0;
+            padding: 20px;
+            color: var(--cafe-oscuro);
+            text-align: center;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: var(--cafe-medio);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "♪";
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        h1 {
+            color: white;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: var(--destacado);
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--cafe-muy-claro);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .song-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .song-button {
+            background: var(--cafe-medio);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .song-button:hover {
+            background: var(--cafe-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        .song-button:active {
+            transform: translateY(0);
+        }
+        
+        .karaoke-container {
+            background: var(--cafe-oscuro);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .karaoke-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, var(--destacado), #FFA726);
+        }
+        
+        .song-title {
+            color: var(--destacado);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .lyrics-container {
+            position: relative;
+            height: 140px;
+            overflow: hidden;
+            perspective: 500px;
+        }
+        
+        .lyrics-line {
+            font-size: 22px;
+            margin: 12px 0;
+            transition: all 0.5s;
+            opacity: 0.6;
+            transform: scale(0.9);
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .current-lyric {
+            opacity: 1;
+            color: var(--destacado);
+            font-weight: bold;
+            transform: scale(1.1);
+            text-shadow: 0 0 10px rgba(255, 204, 128, 0.7);
+        }
+        
+        .progress-container {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--destacado), #FFA726);
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 4px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .control-button {
+            background: var(--cafe-medio);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .control-button:hover {
+            background: var(--cafe-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        input[type="range"] {
+            width: 150px;
+            height: 8px;
+            -webkit-appearance: none;
+            background: var(--cafe-claro);
+            border-radius: 4px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--cafe-oscuro);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .score-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--cafe-oscuro);
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .star {
+            color: #FFA726;
+            font-size: 28px;
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: var(--cafe-medio);
+            font-size: 14px;
+        }
+        
+        /* Animaciones */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse {
+            animation: pulse 0.5s;
+        }
+        
+        .bounce {
+            animation: bounce 0.5s;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .song-list {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .lyrics-line {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎤 Karaoke Católico 🎵</h1>
+        <div class="subtitle">Canciones de El Rapero Lucas para niños</div>
+         <a href="index.html">¡Regresa a tus cuentos!</a>
+    </header>
+    
+    <div class="container">
+        <h2>Elige una canción</h2>
+        
+        <div class="song-list">
+            <button class="song-button" onclick="selectSong('padrenuestro')">📿 Padre Nuestro</button>
+            <button class="song-button" onclick="selectSong('jesussuperstar')">🌟 Jesús Super Star</button>
+            <button class="song-button" onclick="selectSong('maria')">🌹 María</button>
+            <button class="song-button" onclick="selectSong('rosario')">📿 El Rosario</button>
+            <button class="song-button" onclick="selectSong('cristorey')">👑 Cristo Rey</button>
+            <button class="song-button" onclick="selectSong('alabare')">🎉 Alabaré</button>
+        </div>
+        
+        <div class="karaoke-container">
+            <div class="song-title" id="song-title">Elige una canción para comenzar</div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="lyrics-container" id="lyrics-container">
+                <div class="lyrics-line">¡Bienvenido al karaoke católico!</div>
+                <div class="lyrics-line">Elige una canción y canta con alegría</div> 
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-button" onclick="playPause()" id="play-btn">▶️ Reproducir</button>
+            <button class="control-button" onclick="restartSong()">↺ Reiniciar</button>
+            <button class="control-button" onclick="previousLine()">⏮ Anterior</button>
+            <button class="control-button" onclick="nextLine()">⏭ Siguiente</button>
+        </div>
+        
+        <div class="volume-control">
+            <span>🔈</span>
+            <input type="range" id="volume" min="0" max="1" step="0.1" value="0.7">
+            <span>🔊</span>
+        </div>
+        
+        <div class="score-display">
+            <span class="star">⭐</span>
+            Puntuación: <span id="score">0</span>
+            <span class="star">⭐</span>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Diseñado para niños - Canciones católicas de El Rapero Lucas</p>
+    </footer>
+
+    <script>
+        // Base de datos de canciones
+        const songs = {
+            padrenuestro: {
+                title: "Padre Nuestro",
+                lyrics: [
+                    "Padre nuestro que estás en el cielo",
+                    "Santificado sea tu nombre",
+                    "Venga a nosotros tu reino",
+                    "Hágase tu voluntad",
+                    "En la tierra como en el cielo",
+                    "Danos hoy nuestro pan de cada día",
+                    "Perdona nuestras ofensas",
+                    "Como también nosotros perdonamos",
+                    "No nos dejes caer en tentación",
+                    "Y líbranos de todo mal, Amén"
+                ]
+            },
+            jesussuperstar: {
+                title: "Jesús Super Star",
+                lyrics: [
+                    "Jesús, Jesús, Super Star",
+                    "Él es mi guía, mi mejor amigo",
+                    "Jesús, Jesús, Super Star",
+                    "Con su amor siempre está conmigo",
+                    "Resucitó, la muerte venció",
+                    "Y por siempre reinará",
+                    "Jesús, Jesús, Super Star"
+                ]
+            },
+            maria: {
+                title: "María",
+                lyrics: [
+                    "María, madre del Señor",
+                    "Eres la más bendita",
+                    "María, llena eres de gracia",
+                    "El Señor es contigo",
+                    "Ruega por nosotros ahora",
+                    "Y en la hora de nuestra muerte",
+                    "Santa María, madre de Dios",
+                    "Eres nuestra reina y madre"
+                ]
+            },
+            rosario: {
+                title: "El Rosario",
+                lyrics: [
+                    "Rezo el rosario con devoción",
+                    "María me guía con amor",
+                    "Cada avemaría es una flor",
+                    "Que elevo a Dios con todo honor",
+                    "Los misterios contemplo",
+                    "En mi corazón guardo",
+                    "El rosario es mi fuerza",
+                    "Y mi escudo contra el mal"
+                ]
+            },
+            cristorey: {
+                title: "Cristo Rey",
+                lyrics: [
+                    "Cristo Rey, Cristo Rey",
+                    "Tú eres el camino, la verdad y la vida",
+                    "Cristo Rey, Cristo Rey",
+                    "Por siempre te alabamos",
+                    "Nuestro señor, nuestro salvador",
+                    "Reinando en nuestros corazones",
+                    "Cristo Rey, por siempre Rey"
+                ]
+            },
+            alabare: {
+                title: "Alabaré",
+                lyrics: [
+                    "Alabaré, alabaré, alabaré a mi Señor",
+                    "Alabaré, alabaré, alabaré a mi Señor",
+                    "Con mis manos daré clap clap clap",
+                    "Con mis pies haré tap tap tap",
+                    "Alabaré, alabaré, alabaré a mi Señor"
+                ]
+            }
+        };
+
+        // Variables globales
+        let currentSong = null;
+        let currentLine = 0;
+        let score = 0;
+        let isPlaying = false;
+        let lyricInterval = null;
+        let audioContext = null;
+        
+        // Elementos DOM
+        const lyricsContainer = document.getElementById('lyrics-container');
+        const songTitle = document.getElementById('song-title');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreDisplay = document.getElementById('score');
+        const playButton = document.getElementById('play-btn');
+        const volumeControl = document.getElementById('volume');
+        
+        // Inicializar el contexto de audio
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        
+        // Función para seleccionar una canción
+        function selectSong(songKey) {
+            if (songs[songKey]) {
+                currentSong = songs[songKey];
+                currentLine = 0;
+                resetLyricsDisplay();
+                updateLyricsDisplay();
+                songTitle.textContent = currentSong.title;
+                
+                // Efecto de sonido al seleccionar canción
+                playSelectSound();
+                
+                // Si estaba reproduciendo, reiniciar
+                if (isPlaying) {
+                    clearInterval(lyricInterval);
+                    isPlaying = false;
+                    playButton.textContent = '▶️ Reproducir';
+                }
+            }
+        }
+        
+        // Función para reproducir o pausar
+        function playPause() {
+            if (!currentSong) {
+                alert("¡Primero elige una canción!");
+                return;
+            }
+            
+            if (!isPlaying) {
+                isPlaying = true;
+                playButton.textContent = '⏸️ Pausar';
+                startKaraoke();
+            } else {
+                isPlaying = false;
+                playButton.textContent = '▶️ Reproducir';
+                clearInterval(lyricInterval);
+            }
+        }
+        
+        // Función para reiniciar la canción
+        function restartSong() {
+            if (currentSong) {
+                currentLine = 0;
+                resetLyricsDisplay();
+                updateLyricsDisplay();
+                if (isPlaying) {
+                    clearInterval(lyricInterval);
+                    startKaraoke();
+                }
+            }
+        }
+        
+        // Función para ir a la línea anterior
+        function previousLine() {
+            if (currentSong && currentLine > 0) {
+                currentLine--;
+                updateLyricsDisplay();
+            }
+        }
+        
+        // Función para ir a la línea siguiente
+        function nextLine() {
+            if (currentSong && currentLine < currentSong.lyrics.length - 1) {
+                currentLine++;
+                updateLyricsDisplay();
+                addScore(5); // Menos puntos por avanzar manualmente
+            }
+        }
+        
+        // Función para iniciar el karaoke
+        function startKaraoke() {
+            updateLyricsDisplay();
+            
+            lyricInterval = setInterval(() => {
+                if (currentLine < currentSong.lyrics.length - 1) {
+                    currentLine++;
+                    updateLyricsDisplay();
+                    addScore(10); // Sumar puntos por cada línea cantada
+                } else {
+                    // Canción terminada
+                    clearInterval(lyricInterval);
+                    isPlaying = false;
+                    playButton.textContent = '▶️ Reproducir';
+                    playApplause();
+                }
+            }, 3000); // Cambia cada 3 segundos
+        }
+        
+        // Actualizar la visualización de letras
+        function updateLyricsDisplay() {
+            resetLyricsDisplay();
+            
+            if (currentSong && currentLine < currentSong.lyrics.length) {
+                // Calcular progreso
+                const progress = ((currentLine + 1) / currentSong.lyrics.length) * 100;
+                progressBar.style.width = `${progress}%`;
+                
+                // Crear elementos de letra
+                for (let i = -1; i <= 1; i++) {
+                    const lineIndex = currentLine + i;
+                    if (lineIndex >= 0 && lineIndex < currentSong.lyrics.length) {
+                        const lineEl = document.createElement('div');
+                        lineEl.className = 'lyrics-line';
+                        lineEl.textContent = currentSong.lyrics[lineIndex];
+                        
+                        if (i === 0) {
+                            lineEl.classList.add('current-lyric');
+                        }
+                        
+                        lyricsContainer.appendChild(lineEl);
+                    }
+                }
+            }
+        }
+        
+        // Reiniciar la visualización de letras
+        function resetLyricsDisplay() {
+            lyricsContainer.innerHTML = '';
+        }
+        
+        // Añadir puntos al marcador
+        function addScore(points) {
+            score += points;
+            scoreDisplay.textContent = score;
+            scoreDisplay.classList.add('pulse');
+            setTimeout(() => {
+                scoreDisplay.classList.remove('pulse');
+            }, 500);
+        }
+        
+        // Efecto de sonido al seleccionar canción
+        function playSelectSound() {
+            initAudio();
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // Do5
+            gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+        
+        // Efecto de sonido de aplausos al terminar
+        function playApplause() {
+            initAudio();
+            
+            // Simular aplausos con varios osciladores
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(300 + Math.random() * 500, audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                }, i * 100);
+            }
+            
+            // Mensaje de felicitación
+            resetLyricsDisplay();
+            const congrats1 = document.createElement('div');
+            congrats1.className = 'lyrics-line current-lyric';
+            congrats1.textContent = "¡Gran interpretación!";
+            
+            const congrats2 = document.createElement('div');
+            congrats2.className = 'lyrics-line';
+            congrats2.textContent = "¿Quieres cantar otra canción?";
+            
+            lyricsContainer.appendChild(congrats1);
+            lyricsContainer.appendChild(congrats2);
+            
+            // Efecto visual de celebración
+            document.querySelector('.karaoke-container').style.animation = "pulse 0.5s 3";
+            
+            // Añadir puntos extra por completar la canción
+            addScore(50);
+        }
+        
+        // Inicializar control de volumen
+        volumeControl.addEventListener('input', function() {
+            // Aquí se ajustaría el volumen del audio si hubiera
+        });
+        
+        // Inicializar la página
+        window.onload = function() {
+            // Asignar eventos a los botones de canciones para efectos
+            const songButtons = document.querySelectorAll('.song-button');
+            songButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.classList.add('bounce');
+                    setTimeout(() => {
+                        this.classList.remove('bounce');
+                    }, 500);
+                });
+            });
+        };
+    </script>
+</body>
+</html>
